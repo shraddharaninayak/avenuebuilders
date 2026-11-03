@@ -4791,31 +4791,21 @@ select.form-control:focus {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 5px;
   line-height: 1.3;
 }
 
-.projects-page .delivered-loc strong {
-  color: #162a1e;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  font-size: 0.65rem;
-  margin-right: 2px;
-  display: inline-flex;
-  align-items: center;
-}
-
-.projects-page .delivered-loc strong::before {
+.projects-page .delivered-loc::before {
   content: '';
   display: inline-block;
   width: 9px;
   height: 12px;
-  margin-right: 5px;
+  flex-shrink: 0;
   vertical-align: -1px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23162a1e'%3E%3Cpath d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z'/%3E%3C/svg%3E");
   background-size: contain;
   background-repeat: no-repeat;
+  background-position: center;
 }
 
 /* Action Buttons */
