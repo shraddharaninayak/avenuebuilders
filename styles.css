@@ -2695,8 +2695,10 @@ select.form-control:focus {
     180deg,
     rgba(247, 243, 236, 0.22) 0%,
     rgba(247, 243, 236, 0.04) 30%,
-    transparent 65%,
-    rgba(238, 230, 218, 0.12) 100%
+    transparent 55%,
+    rgba(246, 242, 234, 0.45) 75%,
+    rgba(246, 242, 234, 0.85) 90%,
+    #f6f2ea 100%
   );
 }
 
@@ -3323,7 +3325,8 @@ select.form-control:focus {
       rgba(247, 243, 236, 0.90) 180px,
       rgba(247, 243, 236, 0.70) 320px,
       rgba(247, 243, 236, 0.35) 65%,
-      rgba(238, 230, 218, 0.5) 100%
+      rgba(246, 242, 234, 0.85) 90%,
+      #f6f2ea 100%
     );
   }
   .landmarks-editorial-section .landmarks-container {
@@ -3496,15 +3499,18 @@ select.form-control:focus {
   max-width: 100% !important;
   box-sizing: border-box !important;
   background-color: #f6f2ea !important;
-  background-image: url('assets/avenue-stone-seamless.jpg') !important;
-  background-repeat: no-repeat !important;
-  background-position: center center !important;
-  background-size: cover !important;
+  background-image: 
+    linear-gradient(180deg, #f6f2ea 0%, rgba(246, 242, 234, 0.2) 60px, transparent 120px),
+    url('assets/avenue-stone-seamless.jpg') !important;
+  background-repeat: no-repeat, repeat-y !important;
+  background-position: center top, center top !important;
+  background-size: 100% 120px, 100% auto !important;
   color: #162e20 !important;
   padding: clamp(65px, 8vw, 95px) 24px clamp(75px, 9vw, 105px) 24px !important;
   text-align: center !important;
   overflow: hidden !important;
   border-top: none !important;
+  margin-top: -1px !important;
 }
 
 
@@ -3512,9 +3518,9 @@ select.form-control:focus {
 @media (min-width: 1200px) {
   .home-closing-cta,
   .projects-forest-cta {
-    background-size: cover !important;
-    background-position: center center !important;
-    background-repeat: no-repeat !important;
+    background-size: 100% auto !important;
+    background-position: center top !important;
+    background-repeat: repeat-y !important;
   }
 }
 
@@ -3562,14 +3568,16 @@ select.form-control:focus {
   top: 0;
   left: 0;
   bottom: 0;
-  width: clamp(100px, 14vw, 220px);
+  width: 250px;
   background-image: url('assets/avenue-pillar-seamless.png');
-  background-repeat: no-repeat;
-  background-position: left center;
-  background-size: cover;
+  background-repeat: repeat-y;
+  background-position: left -180px;
+  background-size: 250px auto;
   pointer-events: none;
   z-index: 1;
   opacity: 0.95;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 30px, black 70px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 30px, black 70px);
 }
 
 .home-closing-cta::after,
@@ -3579,14 +3587,16 @@ select.form-control:focus {
   top: 0;
   right: 0;
   bottom: 0;
-  width: clamp(100px, 14vw, 220px);
+  width: 250px;
   background-image: url('assets/avenue-slats-seamless.png');
-  background-repeat: no-repeat;
-  background-position: right center;
-  background-size: cover;
+  background-repeat: repeat-y;
+  background-position: right top;
+  background-size: 250px auto;
   pointer-events: none;
   z-index: 1;
   opacity: 0.95;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 30px, black 70px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 30px, black 70px);
 }
 
 /* Bottom plinth removed to eliminate horizontal divider and keep section continuous */
@@ -3781,8 +3791,9 @@ select.form-control:focus {
   .projects-forest-cta::before,
   .home-closing-cta::after,
   .projects-forest-cta::after {
-    width: clamp(55px, 8vw, 85px);
-    opacity: 0.55;
+    width: 120px;
+    background-size: 120px auto;
+    opacity: 0.75;
   }
 }
 
@@ -3796,15 +3807,18 @@ select.form-control:focus {
   max-width: 100% !important;
   box-sizing: border-box !important;
   background-color: #f6f2ea !important;
-  background-image: url('assets/avenue-stone-seamless.jpg') !important;
-  background-repeat: repeat-y !important;
-  background-position: center top !important;
-  background-size: cover !important;
+  background-image: 
+    linear-gradient(180deg, #f6f2ea 0%, rgba(246, 242, 234, 0.2) 60px, transparent 120px),
+    url('assets/avenue-stone-seamless.jpg') !important;
+  background-repeat: no-repeat, repeat-y !important;
+  background-position: center top, center top !important;
+  background-size: 100% 120px, cover !important;
   color: #162e20 !important;
   padding: clamp(65px, 8vw, 95px) 24px clamp(75px, 9vw, 105px) 24px !important;
   text-align: center !important;
   overflow: hidden !important;
   border-top: none !important;
+  margin-top: -1px !important;
 }
 
   .home-closing-cta::before,
