@@ -1,0 +1,38 @@
+/* Design tokens. Brand colours are written at runtime by src/theme/theme.js (same defaults here for first paint). */
+:root {
+  --color-primary: #16140f;
+  --color-secondary: #f7f3ea;
+  --color-accent: #c4a574;
+  --color-accent-deep: #7a5c2e;
+  --color-background: #fbf9f4;
+  --color-surface: #efe8da;
+  --color-muted: #6a6458;
+
+  /* Derived (semantic) */
+  --text: var(--color-primary);
+  --text-muted: var(--color-muted);
+  --text-on-dark: var(--color-secondary);
+  --text-on-dark-muted: color-mix(in srgb, var(--color-secondary) 68%, transparent);
+  --line: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  --line-on-dark: color-mix(in srgb, var(--color-secondary) 18%, transparent);
+  --scrim: color-mix(in srgb, var(--color-primary) 62%, transparent);
+  --focus: var(--color-accent-deep);
+
+  --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-eyebrow: 0.75rem;
+  --fs-body: 1rem;
+  --fs-lead: clamp(1.05rem, 0.98rem + 0.3vw, 1.25rem);
+  --fs-h3: clamp(1.45rem, 1.25rem + 0.8vw, 1.95rem);
+  --fs-h2: clamp(2.1rem, 1.5rem + 2.4vw, 3.6rem);
+  --fs-h1: clamp(2.8rem, 1.7rem + 4.6vw, 5.8rem);
+
+  --space-1: 0.5rem; --space-2: 1rem; --space-3: 1.5rem; --space-4: 2.5rem; --space-5: 4rem;
+  --section-y: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --nav-h: 76px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* Breakpoints used in components.css: 640px, 900px, 1100px */
+}

@@ -1,0 +1,1180 @@
+:root {
+      --flora-brand: #0b3060;
+      --flora-brand-dark: #071f3d;
+      --flora-brand-light: #12437e;
+      --flora-sand: #f5f8fc;
+      --flora-gold: #d49b1a;
+      --flora-gold-light: #f3be48;
+      --flora-sidebar-width: 210px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body.flora-digital-brochure-page {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0b1a2e;
+      color: #333;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* =========================================================
+       FIXED SIDEBAR NAVIGATION (Matching Bliss / Video Reference)
+       ========================================================= */
+    .flora-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--flora-sidebar-width);
+      background-color: var(--flora-brand);
+      color: #fff;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 4px 0 25px rgba(0, 0, 0, 0.4);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .flora-sidebar-brand {
+      padding: 30px 18px 20px 18px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .flora-emblem-wrap {
+      width: 105px;
+      height: 105px;
+      margin: 0 auto 12px auto;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 68%, #f0f4fa 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 0 0 0 3px rgba(212, 155, 26, 0.5);
+      position: relative;
+    }
+
+    .flora-emblem-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+    }
+
+    .flora-emblem-img {
+      max-width: 92%;
+      max-height: 92%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .flora-brand-title {
+      font-family: 'Philosopher', serif;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .flora-brand-sub {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.8);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Navigation list */
+    .flora-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      padding: 15px 0;
+      margin: 0;
+      flex: 1;
+      justify-content: flex-start;
+    }
+
+    .flora-nav-item {
+      width: 100%;
+    }
+
+    .flora-nav-link {
+      display: block;
+      padding: 14px 24px;
+      color: #dbe7f7;
+      text-decoration: none;
+      font-family: 'Philosopher', serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: all 0.22s ease;
+      position: relative;
+      outline: none;
+    }
+
+    .flora-nav-link:hover {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.08);
+      padding-left: 28px;
+    }
+
+    /* Active nav item matching Bliss dotted indicator */
+    .flora-nav-link.active {
+      color: #ffffff;
+      background-color: rgba(0, 0, 0, 0.22);
+      outline: 1px dotted rgba(255, 255, 255, 0.85);
+      outline-offset: -4px;
+      font-weight: 700;
+    }
+
+    .flora-nav-link.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--flora-gold);
+    }
+
+    .flora-sidebar-footer {
+      padding: 18px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .flora-return-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 2px;
+      transition: all 0.25s ease;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .flora-return-btn:hover {
+      background: #ffffff;
+      color: var(--flora-brand);
+      border-color: #ffffff;
+    }
+
+    /* =========================================================
+       MOBILE TOP BAR & HAMBURGER
+       ========================================================= */
+    .flora-mobile-bar {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background-color: var(--flora-brand);
+      color: #fff;
+      z-index: 1001;
+      padding: 0 20px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+    }
+
+    .flora-mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .flora-mobile-brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flora-mobile-brand-emblem img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .flora-mobile-brand-text {
+      font-family: 'Philosopher', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .flora-mobile-toggle {
+      background: transparent;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .flora-mobile-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background-color: #ffffff;
+      transition: all 0.3s ease;
+    }
+
+    .flora-mobile-toggle.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .flora-mobile-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .flora-mobile-toggle.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .flora-sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 999;
+      backdrop-filter: blur(4px);
+    }
+
+    /* =========================================================
+       MAIN CONTENT CONTAINER
+       ========================================================= */
+    .flora-main-wrapper {
+      margin-left: var(--flora-sidebar-width);
+      min-height: 100vh;
+      width: calc(100% - var(--flora-sidebar-width));
+      background-color: #f7f9fc;
+      position: relative;
+    }
+
+    /* =========================================================
+       SECTION 1: HERO (#home)
+       ========================================================= */
+    .flora-hero-section {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      background-image: url('/assets/hero-avenue-flora.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 30px;
+      overflow: hidden;
+    }
+
+    .flora-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(7, 31, 61, 0.6) 0%, rgba(11, 48, 96, 0.65) 100%);
+      z-index: 1;
+    }
+
+    .flora-hero-card {
+      position: relative;
+      z-index: 2;
+      background: rgba(11, 48, 96, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 50px 60px;
+      text-align: center;
+      max-width: 720px;
+      width: 90%;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      border-radius: 4px;
+      color: #ffffff;
+      animation: floraFadeScale 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes floraFadeScale {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .flora-hero-tagline {
+      font-family: 'Philosopher', serif;
+      font-size: 1.25rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--flora-gold-light);
+      margin-bottom: 8px;
+    }
+
+    .flora-hero-title {
+      font-family: 'Philosopher', serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .flora-hero-subtitle {
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .flora-hero-meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .flora-meta-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 0.76rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-radius: 2px;
+    }
+
+    .flora-meta-badge.highlight {
+      background: var(--flora-gold);
+      color: #071f3d;
+      border-color: var(--flora-gold);
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       SECTION 2: ABOUT (#about)
+       ========================================================= */
+    .flora-about-section {
+      background-color: #ffffff;
+      padding: 100px 50px;
+      position: relative;
+    }
+
+    .flora-about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .flora-about-media {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(7, 31, 61, 0.15);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: #f0f4fa;
+    }
+
+    .flora-about-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .flora-about-media:hover img {
+      transform: scale(1.03);
+    }
+
+    .flora-about-content {
+      padding: 10px 0;
+    }
+
+    .flora-section-eyebrow {
+      font-size: 0.82rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--flora-brand);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .flora-about-heading {
+      font-family: 'Philosopher', serif;
+      font-size: clamp(2rem, 3.2vw, 2.7rem);
+      font-weight: 700;
+      color: var(--flora-brand);
+      line-height: 1.2;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .flora-about-subheading {
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 24px;
+    }
+
+    .flora-lead-text {
+      font-size: 1.05rem;
+      color: #333;
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+
+    .flora-body-text {
+      font-size: 0.95rem;
+      color: #666;
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+
+    .flora-feature-bullets {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .flora-bullet-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .flora-bullet-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(11, 48, 96, 0.12);
+      color: var(--flora-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       SECTION 3: FEATURES (#features)
+       ========================================================= */
+    .flora-features-section {
+      background: linear-gradient(180deg, rgba(7, 31, 61, 0.92) 0%, rgba(11, 48, 96, 0.94) 100%),
+                  url('/assets/hero-commercial-avenue.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
+      color: #fff;
+      padding: 100px 50px;
+      position: relative;
+    }
+
+    .flora-features-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .flora-features-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .flora-features-header .flora-section-eyebrow {
+      color: var(--flora-gold);
+    }
+
+    .flora-features-title {
+      font-family: 'Philosopher', serif;
+      font-size: clamp(2rem, 3.2vw, 2.6rem);
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 2px;
+    }
+
+    .flora-features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .flora-feature-card {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 4px;
+      padding: 36px 32px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .flora-card-header-tag {
+      font-family: 'Philosopher', serif;
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      color: var(--flora-gold);
+      letter-spacing: 1.5px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .flora-feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .flora-feature-list li {
+      position: relative;
+      padding-left: 24px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .flora-feature-list li::before {
+      content: '•';
+      position: absolute;
+      left: 6px;
+      color: var(--flora-gold);
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       SECTION 4: FLOOR PLANS (#floor-plans)
+       ========================================================= */
+    .flora-plans-section {
+      background: linear-gradient(180deg, rgba(6, 24, 48, 0.93) 0%, rgba(10, 39, 78, 0.95) 100%),
+                  url('/assets/hero-avenue-flora.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
+      color: #fff;
+      padding: 100px 50px;
+      position: relative;
+    }
+
+    .flora-plans-container {
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    .flora-plans-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .flora-plans-header .flora-section-eyebrow {
+      color: var(--flora-gold);
+    }
+
+    .flora-plans-title {
+      font-family: 'Philosopher', serif;
+      font-size: clamp(2rem, 3.4vw, 2.7rem);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .flora-plans-subtitle {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* 3 Frosted Cards Side by Side Matching Bliss Video Reference */
+    .flora-plans-three-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-bottom: 45px;
+    }
+
+    .flora-plan-glass-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 4px;
+      padding: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .flora-plan-glass-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      border-color: var(--flora-gold);
+    }
+
+    .flora-plan-img-holder {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 2px;
+      padding: 12px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3.4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .flora-plan-img-holder img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .flora-plan-glass-card:hover .flora-plan-img-holder img {
+      transform: scale(1.04);
+    }
+
+    .flora-plan-card-title {
+      font-family: 'Philosopher', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .flora-plan-card-specs {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .flora-plan-zoom-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--flora-gold);
+      font-weight: 700;
+      margin-top: auto;
+    }
+
+    /* Prominent Centered Download Button Matching Bliss Reference */
+    .flora-download-row {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .flora-download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--flora-brand);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px 34px;
+      border-radius: 4px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .flora-download-btn:hover {
+      background-color: var(--flora-brand-light);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+      border-color: #ffffff;
+    }
+
+    .flora-download-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* =========================================================
+       SECTION 5: CONTACT & LOCATION (#contact)
+       ========================================================= */
+    .flora-contact-section {
+      background: linear-gradient(135deg, #071933 0%, #0d284d 100%);
+      color: #ffffff;
+      padding: 100px 50px;
+      position: relative;
+    }
+
+    .flora-contact-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .flora-contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* Column 1: Info */
+    .flora-contact-info-col h3 {
+      font-family: 'Philosopher', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .flora-contact-block {
+      margin-bottom: 28px;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.7;
+    }
+
+    .flora-contact-block p {
+      margin-bottom: 8px;
+    }
+
+    .flora-contact-link {
+      color: rgba(255, 255, 255, 0.95);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s ease;
+    }
+
+    .flora-contact-link:hover {
+      color: var(--flora-gold);
+    }
+
+    .flora-rera-badge {
+      display: inline-block;
+      padding: 8px 14px;
+      background: rgba(212, 155, 26, 0.15);
+      border: 1px solid var(--flora-gold);
+      color: var(--flora-gold);
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      border-radius: 2px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    /* Column 2: Location Map */
+    .flora-map-col {
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #0a1f3a;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flora-map-col-header {
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .flora-map-col-header span {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--flora-gold);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .flora-map-thumb-wrap {
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      max-height: 200px;
+      background: #fff;
+    }
+
+    .flora-map-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .flora-map-thumb-wrap:hover img {
+      transform: scale(1.03);
+    }
+
+    .flora-map-thumb-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(11, 48, 96, 0.9);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 2px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .flora-map-col iframe {
+      width: 100%;
+      height: 200px;
+      border: none;
+      display: block;
+    }
+
+    /* Column 3: Inquiry Form */
+    .flora-form-col {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 4px;
+      padding: 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .flora-form-col form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .flora-form-input,
+    .flora-form-textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 3px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .flora-form-input::placeholder,
+    .flora-form-textarea::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .flora-form-input:focus,
+    .flora-form-textarea:focus {
+      border-color: var(--flora-gold);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .flora-form-textarea {
+      height: 95px;
+      resize: vertical;
+    }
+
+    .flora-form-submit-btn {
+      background-color: var(--flora-brand);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .flora-form-submit-btn:hover {
+      background-color: var(--flora-brand-light);
+      border-color: #ffffff;
+    }
+
+    .flora-form-feedback {
+      display: none;
+      padding: 12px;
+      border-radius: 3px;
+      font-size: 0.88rem;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .flora-form-feedback.success {
+      display: block;
+      background: rgba(46, 125, 50, 0.3);
+      border: 1px solid #4caf50;
+      color: #a5d6a7;
+    }
+
+    /* =========================================================
+       FLOATING BACK TO TOP BUTTON
+       ========================================================= */
+    .flora-back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 44px;
+      height: 44px;
+      background: #071f3d;
+      color: var(--flora-gold);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      z-index: 998;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .flora-back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .flora-back-to-top:hover {
+      background: var(--flora-brand);
+      color: #ffffff;
+      transform: translateY(-4px);
+    }
+
+    .flora-back-to-top svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* =========================================================
+       FLOOR PLAN LIGHTBOX MODAL
+       ========================================================= */
+    .flora-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 2000;
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .flora-modal.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .flora-modal-content {
+      position: relative;
+      background: #fff;
+      border-radius: 4px;
+      max-width: 95vw;
+      max-height: 90vh;
+      overflow: auto;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .flora-modal-img {
+      max-width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .flora-modal-title {
+      font-family: 'Philosopher', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--flora-brand);
+      text-transform: uppercase;
+      margin-top: 16px;
+    }
+
+    .flora-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: rgba(0, 0, 0, 0.1);
+      border: none;
+      font-size: 1.8rem;
+      line-height: 1;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      color: #333;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .flora-modal-close:hover {
+      background: var(--flora-brand);
+      color: #fff;
+    }
+
+    /* =========================================================
+       RESPONSIVE ADAPTATIONS
+       ========================================================= */
+    @media (max-width: 1080px) {
+      .flora-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .flora-plans-three-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .flora-sidebar {
+        transform: translateX(-100%);
+        width: 260px;
+        z-index: 1002;
+      }
+
+      .flora-sidebar.open {
+        transform: translateX(0);
+      }
+
+      .flora-sidebar-backdrop.active {
+        display: block;
+      }
+
+      .flora-mobile-bar {
+        display: flex;
+      }
+
+      .flora-main-wrapper {
+        margin-left: 0;
+        width: 100%;
+        margin-top: 64px;
+      }
+
+      .flora-about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .flora-features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flora-about-section,
+      .flora-features-section,
+      .flora-plans-section,
+      .flora-contact-section {
+        padding: 70px 24px;
+      }
+
+      .flora-hero-card {
+        padding: 35px 24px;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .flora-feature-bullets {
+        grid-template-columns: 1fr;
+      }
+    }

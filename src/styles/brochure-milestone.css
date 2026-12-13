@@ -1,0 +1,1482 @@
+:root {
+      --milestone-brand: #2b1b17;
+      --milestone-brand-dark: #1b110e;
+      --milestone-brand-light: #3e2822;
+      --milestone-bronze: #c49e72;
+      --milestone-bronze-light: #dfbe97;
+      --milestone-bronze-dark: #9f784d;
+      --milestone-plum: #8c3b68;
+      --milestone-plum-light: #ab5183;
+      --milestone-sand: #fbf9f5;
+      --milestone-border: rgba(196, 158, 114, 0.22);
+      --milestone-sidebar-width: 215px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body.milestone-digital-brochure-page {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--milestone-brand-dark);
+      color: #333;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* =========================================================
+       FIXED VERTICAL SIDEBAR NAVIGATION
+       ========================================================= */
+    .milestone-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--milestone-sidebar-width);
+      background-color: var(--milestone-brand);
+      color: #fff;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 4px 0 25px rgba(0, 0, 0, 0.55);
+      border-right: 1px solid var(--milestone-border);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .milestone-sidebar-brand {
+      padding: 26px 16px 20px 16px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .milestone-emblem-wrap {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 12px auto;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 80%, #f6f1ea 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(196, 158, 114, 0.55);
+      position: relative;
+    }
+
+    .milestone-emblem-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px dashed rgba(196, 158, 114, 0.6);
+      pointer-events: none;
+    }
+
+    .milestone-emblem-img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12));
+    }
+
+    .milestone-brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 4px;
+      display: block;
+      font-weight: 700;
+    }
+
+    .milestone-brand-sub {
+      font-size: 0.62rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--milestone-bronze);
+      display: block;
+      font-weight: 600;
+    }
+
+    .milestone-nav-list {
+      list-style: none;
+      padding: 22px 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .milestone-nav-item {
+      width: 100%;
+    }
+
+    .milestone-nav-link {
+      display: flex;
+      align-items: center;
+      padding: 11px 20px;
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      border-left: 3px solid transparent;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .milestone-nav-link:hover {
+      background-color: rgba(196, 158, 114, 0.12);
+      color: #ffffff;
+      padding-left: 24px;
+    }
+
+    .milestone-nav-link.active {
+      background-color: rgba(196, 158, 114, 0.2);
+      color: #ffffff;
+      border-left-color: var(--milestone-bronze);
+      font-weight: 700;
+    }
+
+    .milestone-nav-link.active::after {
+      content: '●';
+      position: absolute;
+      right: 18px;
+      font-size: 0.65rem;
+      color: var(--milestone-bronze);
+    }
+
+    .milestone-sidebar-footer {
+      padding: 18px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      background-color: rgba(27, 17, 14, 0.65);
+    }
+
+    .milestone-return-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #ffffff;
+      background-color: transparent;
+      border: 1px solid rgba(196, 158, 114, 0.4);
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .milestone-return-btn:hover {
+      background-color: var(--milestone-bronze);
+      border-color: var(--milestone-bronze);
+      color: var(--milestone-brand-dark);
+    }
+
+    /* Mobile Header Bar */
+    .milestone-mobile-bar {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background-color: var(--milestone-brand);
+      z-index: 1001;
+      padding: 0 16px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      border-bottom: 1px solid var(--milestone-border);
+    }
+
+    .milestone-mobile-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .milestone-mobile-logo img {
+      height: 38px;
+      width: auto;
+      background: #fff;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .milestone-mobile-logo-text {
+      color: #fff;
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .milestone-menu-toggle {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .milestone-menu-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background-color: #ffffff;
+      transition: all 0.3s ease;
+    }
+
+    .milestone-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(3px);
+      z-index: 999;
+    }
+
+    /* Content Area */
+    .milestone-content-wrapper {
+      margin-left: var(--milestone-sidebar-width);
+      position: relative;
+      background-color: #ffffff;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* =========================================================
+       SECTION 1: HERO (#home)
+       ========================================================= */
+    .milestone-hero-section {
+      min-height: 100vh;
+      position: relative;
+      background: #1b110e;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 80px 60px 60px 60px;
+      overflow: hidden;
+    }
+
+    .milestone-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('/assets/milestone-brochure/milestone-hero-render.jpg');
+      background-size: cover;
+      background-position: center center;
+      opacity: 0.48;
+      transform: scale(1.02);
+      transition: transform 8s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .milestone-hero-section:hover .milestone-hero-bg {
+      transform: scale(1.06);
+    }
+
+    .milestone-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(27, 17, 14, 0.94) 0%,
+        rgba(43, 27, 23, 0.75) 45%,
+        rgba(27, 17, 14, 0.92) 100%
+      );
+    }
+
+    .milestone-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin-top: 20px;
+    }
+
+    .milestone-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--milestone-bronze);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .milestone-eyebrow::before,
+    .milestone-eyebrow::after {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: var(--milestone-bronze);
+    }
+
+    .milestone-hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.4rem, 5vw, 4.4rem);
+      font-weight: 700;
+      letter-spacing: 2px;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .milestone-hero-tagline {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.1rem, 2.2vw, 1.8rem);
+      color: var(--milestone-bronze-light);
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      margin-bottom: 24px;
+    }
+
+    .milestone-hero-desc {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 780px;
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+
+    .milestone-hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .milestone-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      background: rgba(196, 158, 114, 0.15);
+      border: 1px solid var(--milestone-border);
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #ffffff;
+      backdrop-filter: blur(4px);
+    }
+
+    .milestone-badge-pill.accent-plum {
+      background: rgba(140, 59, 104, 0.25);
+      border-color: rgba(140, 59, 104, 0.6);
+      color: #f7d2e7;
+    }
+
+    .milestone-hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .milestone-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .milestone-cta-primary {
+      background-color: var(--milestone-bronze);
+      color: var(--milestone-brand-dark);
+      box-shadow: 0 4px 18px rgba(196, 158, 114, 0.4);
+    }
+
+    .milestone-cta-primary:hover {
+      background-color: var(--milestone-bronze-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(196, 158, 114, 0.55);
+    }
+
+    .milestone-cta-secondary {
+      background-color: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .milestone-cta-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .milestone-hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 32px;
+      margin-top: 40px;
+    }
+
+    .milestone-stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .milestone-stat-num {
+      font-family: 'Cinzel', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--milestone-bronze-light);
+    }
+
+    .milestone-stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    /* Common Section Styles */
+    .milestone-section {
+      padding: 100px 60px;
+      position: relative;
+    }
+
+    .milestone-section-header {
+      max-width: 800px;
+      margin-bottom: 50px;
+    }
+
+    .milestone-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--milestone-brand);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .milestone-subheading {
+      font-size: 1.05rem;
+      color: #64748b;
+      line-height: 1.8;
+      font-weight: 400;
+    }
+
+    /* =========================================================
+       SECTION 2: ABOUT MILESTONE (#about)
+       ========================================================= */
+    .milestone-about-section {
+      background-color: var(--milestone-sand);
+    }
+
+    .milestone-about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .milestone-about-text {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      color: #475569;
+      font-size: 0.98rem;
+      line-height: 1.85;
+    }
+
+    .milestone-about-text p strong {
+      color: var(--milestone-brand);
+      font-weight: 600;
+    }
+
+    .milestone-about-quote-box {
+      border-left: 3px solid var(--milestone-bronze);
+      padding: 16px 20px;
+      background: rgba(196, 158, 114, 0.08);
+      border-radius: 0 6px 6px 0;
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      color: var(--milestone-brand);
+      font-style: italic;
+    }
+
+    .milestone-about-media-card {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(43, 27, 23, 0.16);
+      border: 1px solid rgba(196, 158, 114, 0.3);
+    }
+
+    .milestone-about-media-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .milestone-about-media-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .milestone-media-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px;
+      background: linear-gradient(to top, rgba(27, 17, 14, 0.9) 0%, rgba(27, 17, 14, 0) 100%);
+      color: #ffffff;
+    }
+
+    .milestone-media-caption h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+      color: var(--milestone-bronze-light);
+    }
+
+    .milestone-media-caption p {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Pillars of Milestone */
+    .milestone-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .milestone-pillar-card {
+      background: #ffffff;
+      border: 1px solid #ebe5dc;
+      border-radius: 8px;
+      padding: 32px 28px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .milestone-pillar-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--milestone-bronze), var(--milestone-plum));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .milestone-pillar-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px rgba(43, 27, 23, 0.12);
+      border-color: var(--milestone-bronze);
+    }
+
+    .milestone-pillar-card:hover::before {
+      opacity: 1;
+    }
+
+    .milestone-pillar-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .milestone-pillar-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      color: var(--milestone-brand);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .milestone-pillar-desc {
+      font-size: 0.92rem;
+      color: #64748b;
+      line-height: 1.7;
+    }
+
+    /* Ceiling Height Feature Strip */
+    .milestone-ceiling-strip {
+      background: linear-gradient(135deg, var(--milestone-brand) 0%, var(--milestone-brand-dark) 100%);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 40px;
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 40px;
+      align-items: center;
+      border: 1px solid var(--milestone-border);
+    }
+
+    .milestone-ceiling-highlight {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .milestone-ceiling-val {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 700;
+      color: var(--milestone-bronze-light);
+      line-height: 1;
+    }
+
+    .milestone-ceiling-sub {
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .milestone-ceiling-content h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .milestone-ceiling-content p {
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.75;
+    }
+
+    /* =========================================================
+       SECTION 3: 50+ UNIQUE EXPERIENCES (#amenities)
+       ========================================================= */
+    .milestone-amenities-section {
+      background: var(--milestone-brand-dark);
+      color: #ffffff;
+      padding: 100px 60px;
+      position: relative;
+    }
+
+    .milestone-amenities-section .milestone-eyebrow {
+      color: var(--milestone-bronze-light);
+    }
+
+    .milestone-amenities-section .milestone-title {
+      color: #ffffff;
+    }
+
+    .milestone-amenities-section .milestone-subheading {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .milestone-experience-categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .milestone-exp-category-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--milestone-border);
+      border-radius: 8px;
+      padding: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .milestone-exp-category-card:hover {
+      background: rgba(196, 158, 114, 0.08);
+      border-color: var(--milestone-bronze);
+      transform: translateY(-4px);
+    }
+
+    .milestone-exp-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--milestone-bronze-light);
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .milestone-exp-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      color: #ffffff;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .milestone-exp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .milestone-exp-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .milestone-exp-list li::before {
+      content: '◆';
+      color: var(--milestone-bronze);
+      font-size: 0.55rem;
+    }
+
+    /* Amenities Visual Showcase Grid */
+    .milestone-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 50px;
+    }
+
+    .milestone-gallery-card {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      height: 280px;
+      cursor: pointer;
+    }
+
+    .milestone-gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .milestone-gallery-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .milestone-gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(27, 17, 14, 0.95) 0%, rgba(27, 17, 14, 0.2) 60%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      transition: background 0.3s ease;
+    }
+
+    .milestone-gallery-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .milestone-gallery-tag {
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--milestone-bronze-light);
+    }
+
+    /* =========================================================
+       SECTION 4: FLOOR PLANS & TERRACES (#floor-plans)
+       ========================================================= */
+    .milestone-plans-section {
+      background-color: #ffffff;
+    }
+
+    .milestone-plan-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .milestone-tab-btn {
+      padding: 10px 20px;
+      background: var(--milestone-sand);
+      border: 1px solid #ebe5dc;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--milestone-brand);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .milestone-tab-btn:hover {
+      border-color: var(--milestone-bronze);
+      color: var(--milestone-brand-dark);
+    }
+
+    .milestone-tab-btn.active {
+      background: var(--milestone-brand);
+      color: #ffffff;
+      border-color: var(--milestone-brand);
+    }
+
+    .milestone-plans-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .milestone-plan-card {
+      background: var(--milestone-sand);
+      border: 1px solid #ebe5dc;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .milestone-plan-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(43, 27, 23, 0.1);
+      border-color: var(--milestone-bronze);
+    }
+
+    .milestone-plan-img-wrap {
+      height: 320px;
+      background: #f4eee6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .milestone-plan-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.4s ease;
+    }
+
+    .milestone-plan-card:hover .milestone-plan-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .milestone-plan-details {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .milestone-plan-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      color: var(--milestone-brand);
+      font-weight: 700;
+    }
+
+    .milestone-plan-desc {
+      font-size: 0.88rem;
+      color: #64748b;
+      line-height: 1.65;
+    }
+
+    .milestone-plan-specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 4px;
+      border: 1px solid #f0eae1;
+      margin-top: 8px;
+    }
+
+    .milestone-spec-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .milestone-spec-k {
+      font-size: 0.65rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    .milestone-spec-v {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--milestone-brand);
+    }
+
+    .milestone-plan-action {
+      margin-top: 16px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .milestone-enlarge-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: var(--milestone-brand);
+      color: #ffffff;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: background 0.25s ease;
+    }
+
+    .milestone-enlarge-btn:hover {
+      background: var(--milestone-bronze);
+      color: var(--milestone-brand-dark);
+    }
+
+    /* =========================================================
+       SECTION 5: SPECIFICATIONS (#specifications)
+       ========================================================= */
+    .milestone-specs-section {
+      background-color: var(--milestone-sand);
+    }
+
+    .milestone-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .milestone-spec-card {
+      background: #ffffff;
+      border: 1px solid #ebe5dc;
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+      transition: all 0.3s ease;
+    }
+
+    .milestone-spec-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(43, 27, 23, 0.08);
+      border-color: var(--milestone-bronze);
+    }
+
+    .milestone-spec-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      color: var(--milestone-brand);
+      margin-bottom: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .milestone-spec-bullet {
+      width: 6px;
+      height: 6px;
+      background: var(--milestone-bronze);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .milestone-spec-list {
+      list-style: none;
+      font-size: 0.88rem;
+      color: #64748b;
+      line-height: 1.7;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* =========================================================
+       SECTION 6: LOCATION & CONNECTIVITY (#location)
+       ========================================================= */
+    .milestone-location-section {
+      background-color: #ffffff;
+    }
+
+    .milestone-location-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .milestone-location-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .milestone-loc-item {
+      background: var(--milestone-sand);
+      border: 1px solid #ebe5dc;
+      padding: 20px;
+      border-radius: 6px;
+    }
+
+    .milestone-loc-item h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      color: var(--milestone-brand);
+      margin-bottom: 6px;
+    }
+
+    .milestone-loc-item p {
+      font-size: 0.84rem;
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    .milestone-location-card {
+      background: var(--milestone-brand);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 40px;
+      border: 1px solid var(--milestone-border);
+      box-shadow: 0 16px 36px rgba(43, 27, 23, 0.2);
+    }
+
+    .milestone-location-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      color: var(--milestone-bronze-light);
+      margin-bottom: 14px;
+    }
+
+    .milestone-location-card p {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .milestone-address-box {
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .milestone-address-box strong {
+      color: #ffffff;
+    }
+
+    /* =========================================================
+       SECTION 7: DOWNLOAD & CONTACT (#contact)
+       ========================================================= */
+    .milestone-contact-section {
+      background: linear-gradient(135deg, var(--milestone-brand-dark) 0%, var(--milestone-brand) 100%);
+      color: #ffffff;
+      padding: 100px 60px;
+    }
+
+    .milestone-contact-section .milestone-eyebrow {
+      color: var(--milestone-bronze-light);
+    }
+
+    .milestone-contact-section .milestone-title {
+      color: #ffffff;
+    }
+
+    .milestone-contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 50px;
+      margin-top: 40px;
+    }
+
+    .milestone-contact-info-block {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .milestone-rera-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--milestone-border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .milestone-rera-tag {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--milestone-bronze-light);
+      margin-bottom: 8px;
+      display: block;
+      font-weight: 700;
+    }
+
+    .milestone-rera-num {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      color: #ffffff;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .milestone-rera-site {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 4px;
+    }
+
+    .milestone-office-details {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.7;
+    }
+
+    .milestone-office-details strong {
+      color: var(--milestone-bronze-light);
+    }
+
+    .milestone-download-box {
+      background: linear-gradient(135deg, rgba(43, 27, 23, 0.85) 0%, rgba(27, 17, 14, 0.95) 100%);
+      border: 1px solid var(--milestone-bronze);
+      border-radius: 8px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.5);
+    }
+
+    .milestone-download-icon {
+      width: 72px;
+      height: 72px;
+      background: rgba(196, 158, 114, 0.15);
+      border: 1px solid var(--milestone-bronze);
+      border-radius: 50%;
+      margin: 0 auto 20px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--milestone-bronze);
+    }
+
+    .milestone-download-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.55rem;
+      color: #ffffff;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .milestone-download-desc {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .milestone-download-btn-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 32px;
+      background: var(--milestone-bronze);
+      color: var(--milestone-brand-dark);
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      box-shadow: 0 6px 20px rgba(196, 158, 114, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .milestone-download-btn-main:hover {
+      background: var(--milestone-bronze-light);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 26px rgba(196, 158, 114, 0.55);
+    }
+
+    /* Modal */
+    .milestone-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 17, 14, 0.95);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .milestone-modal.open {
+      display: flex;
+      animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .milestone-modal-content {
+      position: relative;
+      max-width: 1200px;
+      max-height: 90vh;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .milestone-modal-header {
+      padding: 18px 24px;
+      background: var(--milestone-brand);
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--milestone-border);
+    }
+
+    .milestone-modal-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .milestone-modal-close {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 1.8rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 4px;
+      opacity: 0.8;
+      transition: opacity 0.2s ease;
+    }
+
+    .milestone-modal-close:hover {
+      opacity: 1;
+      color: var(--milestone-bronze);
+    }
+
+    .milestone-modal-body {
+      padding: 24px;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fbf9f5;
+      flex: 1;
+    }
+
+    .milestone-modal-body img {
+      max-width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .milestone-modal-footer {
+      padding: 14px 24px;
+      background: #ffffff;
+      border-top: 1px solid #ebe5dc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .milestone-modal-footer span {
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    .milestone-modal-download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: var(--milestone-brand);
+      color: #ffffff;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: background 0.25s;
+    }
+
+    .milestone-modal-download-btn:hover {
+      background: var(--milestone-bronze);
+      color: var(--milestone-brand-dark);
+    }
+
+    .milestone-back-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      background: var(--milestone-bronze);
+      color: var(--milestone-brand-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 990;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .milestone-back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .milestone-back-to-top:hover {
+      background: var(--milestone-bronze-light);
+      transform: translateY(-3px);
+    }
+
+    /* Responsiveness */
+    @media (max-width: 1024px) {
+      .milestone-sidebar {
+        transform: translateX(-100%);
+      }
+      .milestone-sidebar.open {
+        transform: translateX(0);
+      }
+      .milestone-mobile-bar {
+        display: flex;
+      }
+      .milestone-overlay.open {
+        display: block;
+      }
+      .milestone-content-wrapper {
+        margin-left: 0;
+        padding-top: 64px;
+      }
+      .milestone-hero-section {
+        padding: 60px 30px;
+      }
+      .milestone-section {
+        padding: 70px 30px;
+      }
+      .milestone-hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .milestone-about-grid,
+      .milestone-location-grid,
+      .milestone-contact-grid,
+      .milestone-ceiling-strip {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .milestone-pillars-grid,
+      .milestone-plans-grid,
+      .milestone-experience-categories,
+      .milestone-gallery-grid,
+      .milestone-specs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .milestone-hero-section {
+        padding: 40px 20px;
+      }
+      .milestone-section {
+        padding: 50px 20px;
+      }
+      .milestone-hero-stats {
+        grid-template-columns: 1fr;
+      }
+      .milestone-location-features {
+        grid-template-columns: 1fr;
+      }
+      .milestone-hero-actions {
+        flex-direction: column;
+      }
+      .milestone-cta-btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .milestone-modal {
+        padding: 12px;
+      }
+      .milestone-plan-img-wrap {
+        height: 260px;
+      }
+    }
