@@ -2,26 +2,805 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Avenue Builders &amp; Developers | Premium Real Estate in Nashik</title>
-  <meta name="description" content="Residential and commercial developments in Nashik by The Avenue Builders & Developers." />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="The Avenue Builders & Developers" />
-  <meta property="og:title" content="The Avenue Builders & Developers | Premium Real Estate in Nashik" />
-  <meta property="og:description" content="Residential and commercial developments in Nashik by The Avenue Builders & Developers." />
-  <meta property="og:image" content="/assets/25-scaled.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#16140f" />
-  <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The Avenue Builders & Developers | Premium Real Estate Developer Nashik</title>
+  <meta name="description" content="The Avenue Builders and Developers, premier real estate development company in Nashik established in 2019. Discover luxury residential and commercial landmarks including Flora, Aura, Urbania, and Bliss." />
+  
+  <!-- Website Favicon -->
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+
+  <!-- Typography: Cormorant Garamond + Philosopher + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Swiper Carousel CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
+<body class="home">
+
+  <!-- ==========================================================================
+       TOP NAVIGATION BAR
+       Logo on left | Luxury Navigation Links + Enquire Now CTA aligned right
+       ========================================================================== -->
+  <header id="header" class="site-header" role="banner">
+    <div class="menu-container">
+      <div class="menu-logo">
+        <a href="index.html" aria-label="The Avenue Builders &amp; Developers">
+          <img src="assets/The-Avenue-Builders-Developers-white-1024x425.png" alt="The Avenue Builders &amp; Developers Logo" class="brand-logo-img" />
+        </a>
+      </div>
+
+      <div class="header-right-actions">
+        <nav class="desktop-nav" aria-label="Primary Navigation">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="about.html" class="nav-link">About Us</a>
+            </li>
+            <li class="nav-item nav-item-dropdown">
+              <a href="projects.html" class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+                <span>Projects</span>
+                <svg class="nav-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </a>
+              <div class="nav-dropdown-menu" role="menu" aria-label="Projects Categories">
+                <a href="projects.html#completed" class="nav-dropdown-link" role="menuitem">
+                  <span class="dropdown-link-title">Our Legacy</span>
+                  <span class="dropdown-link-sub">Delivered Milestones</span>
+                </a>
+                <a href="projects.html#ongoing" class="nav-dropdown-link" role="menuitem">
+                  <span class="dropdown-link-title">Ongoing Projects</span>
+                  <span class="dropdown-link-sub">Active Developments</span>
+                </a>
+                <a href="projects.html#layouts" class="nav-dropdown-link" role="menuitem">
+                  <span class="dropdown-link-title">Completed Projects</span>
+                  <span class="dropdown-link-sub">Clear Title NA Layouts</span>
+                </a>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a href="#facts-figures" class="nav-link">Facts &amp; Figures</a>
+            </li>
+            <li class="nav-item">
+              <a href="#awards-certifications" class="nav-link">Awards &amp; Certifications</a>
+            </li>
+            <li class="nav-item">
+              <a href="home-loan-calculator.html" class="nav-link">Home Loan Calculator</a>
+            </li>
+            <li class="nav-item">
+              <a href="services.html" class="nav-link">Insights</a>
+            </li>
+            <li class="nav-item">
+              <a href="contact.html" class="nav-link">Contact</a>
+            </li>
+          </ul>
+        </nav>
+
+        <a href="contact.html" class="btn-header-enquire">
+          <span class="btn-enquire-desktop">Enquire Now</span>
+          <span class="btn-contact-mobile">Enquire</span>
+        </a>
+
+        <div class="menu-cta">
+          <button type="button" class="menu-cta-menu-hamburger" aria-label="Toggle Full Navigation Menu" aria-expanded="false" aria-controls="headerMenuSlide">
+            <span></span>
+            <span></span>
+            <span class="hamburger-bar-3"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       SPLIT-PANEL LUXURY NAVIGATION DRAWER
+       ========================================================================== -->
+  <div id="headerMenuSlide" aria-hidden="true">
+    <div class="menu-split-grid">
+      <!-- Left Panel: Brand Logo + Numbered Nav Menu Items (01 - 07) -->
+      <div class="menu-panel-nav">
+        <div class="menu-nav-top">
+          <div class="menu-nav-brand-wrap">
+            <div class="menu-slide-brand">
+              <a href="index.html" aria-label="The Avenue Builders &amp; Developers">
+                <img src="assets/The-Avenue-Builders-Developers-white-1024x425.png" alt="The Avenue Builders &amp; Developers" />
+              </a>
+            </div>
+            <span class="menu-nav-tagline">Architectural Landmarks &bull; Est. 2019</span>
+          </div>
+          <button type="button" class="menu-close-trigger menu-mobile-close-btn" aria-label="Close Navigation Menu">
+            <span class="close-symbol">&times;</span>
+            <span class="close-label">CLOSE</span>
+          </button>
+        </div>
+
+        <ul class="menu-list">
+          <li class="menu-item">
+            <a href="about.html" class="menu-link">
+              <span class="nav-idx">01</span>
+              <span class="nav-title">About Us</span>
+            </a>
+          </li>
+          <li class="menu-item menu-item-accordion">
+            <button type="button" class="menu-link menu-accordion-toggle" aria-expanded="false">
+              <span class="nav-idx">02</span>
+              <span class="nav-title">Projects</span>
+              <svg class="menu-accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <ul class="menu-sublist">
+              <li><a href="projects.html#completed" class="menu-sublink">Our Legacy</a></li>
+              <li><a href="projects.html#ongoing" class="menu-sublink">Ongoing Projects</a></li>
+              <li><a href="projects.html#layouts" class="menu-sublink">Completed Projects</a></li>
+              <li><a href="projects.html" class="menu-sublink menu-sublink-all">View All Projects &rarr;</a></li>
+            </ul>
+          </li>
+          <li class="menu-item">
+            <a href="#facts-figures" class="menu-link">
+              <span class="nav-idx">03</span>
+              <span class="nav-title">Facts &amp; Figures</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="#awards-certifications" class="menu-link">
+              <span class="nav-idx">04</span>
+              <span class="nav-title">Awards &amp; Certifications</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="home-loan-calculator.html" class="menu-link">
+              <span class="nav-idx">05</span>
+              <span class="nav-title">Home Loan Calculator</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="services.html" class="menu-link">
+              <span class="nav-idx">06</span>
+              <span class="nav-title">Insights</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="contact.html" class="menu-link">
+              <span class="nav-idx">07</span>
+              <span class="nav-title">Contact</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="menu-mobile-enquire">
+          <a href="contact.html" class="btn-header-enquire">Enquire Now</a>
+        </div>
+
+        <div class="menu-panel-nav-footer">
+          <p class="menu-subtext">Nashik&rsquo;s Premier Real Estate Development Group</p>
+        </div>
+      </div>
+
+      <!-- Right Panel: Architectural Visual + Close Button + Action Pills + Official Contact Info -->
+      <div class="menu-panel-action">
+        <div class="menu-action-bg" style="background-image: url('assets/hero-commercial-avenue.jpg');"></div>
+        <div class="menu-action-overlay"></div>
+
+        <div class="menu-action-header">
+          <button type="button" class="menu-close-trigger" aria-label="Close Navigation Menu">
+            <span class="close-symbol">&times;</span>
+            <span class="close-label">CLOSE</span>
+          </button>
+        </div>
+
+        <div class="menu-action-body">
+          <div class="menu-action-pills">
+            <a href="projects.html" class="action-pill pill-primary">
+              <span class="pill-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              </span>
+              <span>START WITH A FLOOR PLAN</span>
+            </a>
+            <a href="contact.html" class="action-pill pill-secondary">
+              <span class="pill-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span>TALK TO OUR TEAM</span>
+            </a>
+          </div>
+
+          <div class="menu-action-contact">
+            <span class="contact-eyebrow">CONTACT</span>
+            <div class="contact-meta-row">
+              <span class="contact-meta-label">PHONE:</span>
+              <span class="contact-meta-val"><a href="tel:9373632323">+91 9373632323</a> / <a href="tel:9175936496">+91 9175936496</a></span>
+            </div>
+            <div class="contact-meta-row">
+              <span class="contact-meta-label">EMAIL:</span>
+              <span class="contact-meta-val"><a href="mailto:theavenuensk@gmail.com">theavenuensk@gmail.com</a></span>
+            </div>
+            <div class="contact-meta-row">
+              <span class="contact-meta-label">HOURS:</span>
+              <span class="contact-meta-val">MON to SUN: 9:30 AM to 7:00 PM</span>
+            </div>
+            <div class="contact-meta-row">
+              <span class="contact-meta-label">ADDRESS:</span>
+              <span class="contact-meta-val">Corporate Headquarters, The Avenue, Govind Nagar, Nashik</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlaySlide"></div>
+
+  <main id="pageContent">
+
+    <!-- ==========================================================================
+         01. HERO SECTION: FOCUSED ARCHITECTURAL SHOWCASE
+         ========================================================================== -->
+    <section id="component" class="home-hero-curated" aria-label="The Avenue Hero Showcase">
+      <div class="hero-video-wrapper">
+        <video class="hero-video-bg" autoplay muted loop playsinline webkit-playsinline preload="auto">
+          <source src="assets/hero section change vedio.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="hero-cinematic-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-editorial-content">
+        <span class="hero-editorial-eyebrow">The Avenue Builders &amp; Developers &bull; Est. 2019</span>
+        <h1 class="hero-editorial-title">Shaping Architectural<br>Landmarks in Nashik</h1>
+        <p class="hero-editorial-subtitle">Curated residential sanctuaries and landmark commercial addresses built on precision and enduring trust.</p>
+        <div class="hero-editorial-actions">
+          <a href="projects.html" class="hero-explore-btn">
+            <span>Explore Projects</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="13 6 19 12 13 18"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <span class="hero-scroll-label">Scroll</span>
+        <span class="hero-scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         02. ABOUT THE AVENUE (Continuous Stone & Decorative Foliage Environment)
+         ========================================================================== -->
+    <section id="about-avenue" class="home-stone-environment home-about-editorial">
+      <div class="about-container">
+        <div class="about-story-grid fadeUpAnimation">
+          <div class="about-story-col-left">
+            <span class="story-eyebrow">ESTABLISHED 2019 &bull; ABOUT THE AVENUE</span>
+            <h2>SHAPING SPACES BUILT ON TRUST</h2>
+            <div class="story-quote-wrap">
+              <blockquote class="story-lead-quote">
+                &ldquo;We deliver beyond residential properties. We deliver to our customers the joy of living, the serenity of space, and the place to interact with family.&rdquo;
+              </blockquote>
+            </div>
+          </div>
+
+          <div class="about-story-col-right">
+            <p>Avenue Builders &amp; Developers, established in <strong>2019</strong>, is a leading property development and construction company in North Maharashtra.</p>
+            <p>With more than a decade&rsquo;s combined experience, our portfolio spans residential, commercial, industrial, and plotted developments—having delivered more than <strong>1.2 Million Sq. Ft.</strong> across Nashik.</p>
+            <p><strong>We emphasize uncompromising quality, transparency, and enduring relationships built on trust.</strong></p>
+            <div class="home-about-cta-wrap">
+              <a href="about.html" class="cta-rectangle dark">KNOW MORE &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         03. FEATURED PROJECTS: SIGNATURE LANDMARKS (3 CURATED LANDMARKS)
+         Original stepped editorial cards, foliage shadow backdrop & green nav rail
+         ========================================================================== -->
+    <section id="signature-landmarks" class="landmarks-editorial-section">
+      <!-- Section Background Layer with Stone Texture & Foliage Shadows -->
+      <div class="landmarks-backdrop"></div>
+
+      <div class="landmarks-container">
+
+        <!-- Header & Top Editorial Area -->
+        <div class="landmarks-top-bar fadeUpAnimation">
+          <div class="landmarks-header-center">
+            <div class="landmarks-header-line"></div>
+            <span class="landmarks-eyebrow">OUR DEVELOPMENTS</span>
+            <h2 class="landmarks-title">FEATURED PROJECTS</h2>
+            <p class="landmarks-subtitle">DISTINCTIVE DEVELOPMENTS. LASTING IMPRESSIONS.</p>
+          </div>
+
+          <div class="landmarks-top-editorial">
+            <p class="top-editorial-text">
+              Thoughtfully designed spaces that bring together architecture, location and a better way of living.
+            </p>
+            <div class="top-editorial-divider"></div>
+          </div>
+        </div>
+
+        <!-- Main Editorial Layout: Left Rail + 3 Cards + Right Next Control -->
+        <div class="landmarks-main-stage fadeUpAnimation">
+
+          <!-- Left Editorial Vertical Column -->
+          <div class="landmarks-left-col">
+            <div class="landmarks-vert-quote">
+              <span>SPACES</span>
+              <span>PEOPLE</span>
+              <span>ARE PROUD</span>
+              <span>TO CALL</span>
+              <span>THEIRS</span>
+            </div>
+            <div class="landmarks-vert-line"></div>
+
+            <!-- Vertical Forest Green Navigation Rail -->
+            <div class="landmarks-nav-rail" aria-label="Project Navigation Controls">
+              <button class="nav-rail-arrow nav-rail-prev" type="button" aria-label="Previous Landmark">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="10 7 5 12 10 17"></polyline>
+                </svg>
+              </button>
+
+              <div class="nav-rail-pills">
+                <button class="nav-rail-num active" data-index="0" type="button" aria-label="Select 01 Aura">
+                  <span class="rail-digit current-rail-digit">01</span>
+                </button>
+                <span class="rail-divider"></span>
+                <button class="nav-rail-num nav-rail-total-btn" data-index="2" type="button" aria-label="Total 03 Projects">
+                  <span class="rail-digit total-rail-digit">03</span>
+                </button>
+              </div>
+
+              <button class="nav-rail-arrow nav-rail-next" type="button" aria-label="Next Landmark">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="14 7 19 12 14 17"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Cards Stage (Desktop Overlapping Grid / Responsive Carousel) -->
+          <div class="landmarks-cards-wrap swiper landmarks-swiper">
+            <div class="landmarks-cards-grid swiper-wrapper">
+
+              <!-- Card 1: The Avenue Aura -->
+              <div class="swiper-slide landmark-slide-item">
+                <article class="landmark-editorial-card card-aura is-active-focus" data-card-index="0">
+                  <div class="card-media-wrap">
+                    <img src="assets/AURA-view.jpg" alt="The Avenue Aura Planned Residences" class="card-media-img" loading="lazy" />
+                    <div class="card-badge-overlay">
+                      <span class="badge-num">01</span>
+                      <div class="badge-text-group">
+                        <span class="badge-status">READY POSSESSION</span>
+                        <span class="badge-type">RESIDENTIAL</span>
+                      </div>
+                      <span class="badge-accent-line"></span>
+                    </div>
+                  </div>
+
+                  <div class="card-content-panel panel-ivory">
+                    <div class="card-logo-holder">
+                      <img src="assets/logo-avenue-aura.png" alt="The Avenue Aura Logo" class="card-brand-logo logo-aura" />
+                    </div>
+                    <h3 class="card-name-title">THE AVENUE AURA</h3>
+                    <p class="card-desc-text">3 &amp; 4 BHK Planned Residences &bull; Govind Nagar, Nashik</p>
+                    <span class="card-rera-tag">MahaRERA: P51600031033</span>
+                    <div class="card-action-bar">
+                      <a href="aura.html" class="card-action-link" aria-label="Discover The Avenue Aura">
+                        <span class="action-label">DISCOVER PROJECT</span>
+                        <span class="action-arrow-btn">
+                          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="13 6 19 12 13 18"></polyline>
+                          </svg>
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Card 2: The Avenue Flora (Center Focal Point) -->
+              <div class="swiper-slide landmark-slide-item">
+                <article class="landmark-editorial-card card-flora is-focal" data-card-index="1">
+                  <div class="card-media-wrap">
+                    <img src="assets/The-Avenue-Flora-Cam-view-768x655-1.jpg" alt="The Avenue Flora Commercial Building" class="card-media-img" loading="lazy" />
+                    <div class="card-badge-overlay">
+                      <span class="badge-num">02</span>
+                      <div class="badge-text-group">
+                        <span class="badge-status">DELIVERED</span>
+                        <span class="badge-type">COMMERCIAL</span>
+                      </div>
+                      <span class="badge-accent-line"></span>
+                    </div>
+                  </div>
+
+                  <div class="card-content-panel panel-forest">
+                    <div class="card-logo-holder">
+                      <img src="assets/The-Avenue-Flora.png" alt="The Avenue Flora Logo" class="card-brand-logo logo-flora" />
+                    </div>
+                    <h3 class="card-name-title">THE AVENUE FLORA</h3>
+                    <p class="card-desc-text">Showroom &amp; Corporate Suites &bull; Old Gangapur Naka, Nashik</p>
+                    <span class="card-rera-tag card-rera-tag-dark">MahaRERA: P51600047890</span>
+                    <div class="card-action-bar">
+                      <a href="flora.html" class="card-action-link" aria-label="Discover The Avenue Flora">
+                        <span class="action-label">DISCOVER PROJECT</span>
+                        <span class="action-arrow-btn">
+                          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="13 6 19 12 13 18"></polyline>
+                          </svg>
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Card 3: The Avenue Aaryana -->
+              <div class="swiper-slide landmark-slide-item">
+                <article class="landmark-editorial-card card-aryana" data-card-index="2">
+                  <div class="card-media-wrap">
+                    <img src="assets/building-aaryana.jpg" alt="The Avenue Aaryana Exclusive Residences" class="card-media-img" loading="lazy" />
+                    <div class="card-badge-overlay">
+                      <span class="badge-num">03</span>
+                      <div class="badge-text-group">
+                        <span class="badge-status">ONGOING</span>
+                        <span class="badge-type">RESIDENTIAL</span>
+                      </div>
+                      <span class="badge-accent-line"></span>
+                    </div>
+                  </div>
+
+                  <div class="card-content-panel panel-ivory">
+                    <div class="card-logo-holder">
+                      <img src="assets/logo-avenue-aaryana.png" alt="The Avenue Aaryana Logo" class="card-brand-logo logo-aryana" />
+                    </div>
+                    <h3 class="card-name-title">THE AVENUE AARYANA</h3>
+                    <p class="card-desc-text">Exclusive 3 BHK Residences &bull; Karmayogi Nagar, Nashik</p>
+                    <span class="card-rera-tag">MahaRERA: P51600053718</span>
+                    <div class="card-action-bar">
+                      <a href="aaryana.html" class="card-action-link" aria-label="Discover The Avenue Aaryana">
+                        <span class="action-label">DISCOVER PROJECT</span>
+                        <span class="action-arrow-btn">
+                          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="13 6 19 12 13 18"></polyline>
+                          </svg>
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Subtle Circular Next-Arrow Control (Right side) -->
+          <button class="landmarks-floating-next-btn" type="button" aria-label="Next Project">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="13 6 19 12 13 18"></polyline>
+            </svg>
+          </button>
+
+        </div>
+
+        <!-- Mobile Pagination Indicators -->
+        <div class="landmarks-mobile-dots swiper-pagination"></div>
+
+        <!-- Explore All Projects Centered CTA -->
+        <div class="landmarks-view-all-wrap">
+          <a href="projects.html" class="cta-rectangle dark">
+            EXPLORE ALL PROJECTS &rarr;
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Continuous Stone & Decorative Olive Leaves Architectural Wrapper for Sections 04-06 -->
+    <div class="home-stone-environment home-stone-lower">
+      <!-- ==========================================================================
+           04. FACTS & FIGURES (Continuous Stone & Decorative Foliage Environment)
+           ========================================================================== -->
+      <section id="facts-figures" class="home-facts-editorial">
+        <div class="about-container">
+          <div class="about-section-header-center fadeUpAnimation">
+            <span class="section-eyebrow">OUR TRACK RECORD</span>
+            <h2>FACTS &amp; FIGURES</h2>
+            <div class="title-diamond-accent">
+              <span class="diamond-line"></span>
+              <span class="diamond-gem">&#9670;</span>
+              <span class="diamond-line"></span>
+            </div>
+            <p>Verified milestones across residential sanctuaries, commercial addresses, and clear-title developments in Nashik.</p>
+          </div>
+
+          <div class="about-achievements-bar">
+            <div class="about-achievements-inner fadeUpAnimation">
+              <!-- Stat 1 -->
+              <div class="about-stat-item">
+                <div class="about-stat-icon-wrap" aria-hidden="true">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/>
+                    <path d="M6 12H4a2 2 0 0 0-2 2v8h4"/>
+                    <path d="M18 9h2a2 2 0 0 1 2 2v11h-4"/>
+                    <path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>
+                  </svg>
+                </div>
+                <div class="about-stat-text-wrap">
+                  <span class="about-stat-number fact-counter" data-target="1.2" data-decimals="1" data-suffix="M+">1.2M+</span>
+                  <span class="about-stat-label">Sq. Ft. Delivered</span>
+                </div>
+              </div>
+
+              <!-- Stat 2 -->
+              <div class="about-stat-item">
+                <div class="about-stat-icon-wrap" aria-hidden="true">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                    <path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/>
+                    <path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>
+                  </svg>
+                </div>
+                <div class="about-stat-text-wrap">
+                  <span class="about-stat-number fact-counter" data-target="10" data-decimals="0" data-suffix="+">10+</span>
+                  <span class="about-stat-label">Years of Experience</span>
+                </div>
+              </div>
+
+              <!-- Stat 3 -->
+              <div class="about-stat-item">
+                <div class="about-stat-icon-wrap" aria-hidden="true">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                </div>
+                <div class="about-stat-text-wrap">
+                  <span class="about-stat-number fact-counter" data-target="500" data-decimals="0" data-suffix="+">500+</span>
+                  <span class="about-stat-label">Happy Families</span>
+                </div>
+              </div>
+
+              <!-- Stat 4 -->
+              <div class="about-stat-item">
+                <div class="about-stat-icon-wrap" aria-hidden="true">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 22h16"/>
+                    <path d="M9 22V7l3-4 3 4v15"/>
+                    <path d="M4 22V12l5-3"/>
+                    <path d="M20 22V12l-5-3"/>
+                    <circle cx="12" cy="11" r="1"/>
+                  </svg>
+                </div>
+                <div class="about-stat-text-wrap">
+                  <span class="about-stat-number fact-counter" data-target="15" data-decimals="0" data-suffix="+">15+</span>
+                  <span class="about-stat-label">Landmark Projects</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           05. AWARDS & CERTIFICATIONS (Continuous Stone & Decorative Foliage Environment)
+           ========================================================================== -->
+      <section id="awards-certifications" class="home-awards-editorial">
+        <div class="about-container">
+          <div class="about-section-header-center fadeUpAnimation">
+            <span class="section-eyebrow">ACCREDITATIONS &amp; GOVERNANCE</span>
+            <h2>AWARDS &amp; CERTIFICATIONS</h2>
+            <div class="title-diamond-accent">
+              <span class="diamond-line"></span>
+              <span class="diamond-gem">&#9670;</span>
+              <span class="diamond-line"></span>
+            </div>
+            <p>Verified regulatory transparency, clear-title documentation, and engineering standards across every Avenue landmark.</p>
+          </div>
+
+          <div class="home-awards-editorial-grid fadeUpAnimation">
+            <article class="home-award-editorial-card">
+              <div class="award-editorial-icon" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+              </div>
+              <span class="award-editorial-tag">Regulatory Registration</span>
+              <h3 class="award-editorial-title">MahaRERA Compliant</h3>
+              <p class="award-editorial-desc">Official MahaRERA registrations including P51600053718, P51600031033, P51600047890, and P51600034057.</p>
+            </article>
+
+            <article class="home-award-editorial-card">
+              <div class="award-editorial-icon" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <polyline points="9 15 11 17 15 13"></polyline>
+                </svg>
+              </div>
+              <span class="award-editorial-tag">Legal &amp; Zoning</span>
+              <h3 class="award-editorial-title">Clear-Title NA Approvals</h3>
+              <p class="award-editorial-desc">Verified land title diligence, municipal zoning compliance, and demarcated NA plotted layouts across Nashik.</p>
+            </article>
+
+            <article class="home-award-editorial-card">
+              <div class="award-editorial-icon" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="3" y1="22" x2="21" y2="22"></line>
+                  <line x1="6" y1="18" x2="6" y2="11"></line>
+                  <line x1="10" y1="18" x2="10" y2="11"></line>
+                  <line x1="14" y1="18" x2="14" y2="11"></line>
+                  <line x1="18" y1="18" x2="18" y2="11"></line>
+                  <polygon points="12 2 20 7 4 7"></polygon>
+                </svg>
+              </div>
+              <span class="award-editorial-tag">Financial Governance</span>
+              <h3 class="award-editorial-title">Empaneled Bank Advisory</h3>
+              <p class="award-editorial-desc">Executive leadership with 23+ years in finance, empaneled with leading banks for seamless buyer home-loan support.</p>
+            </article>
+
+            <article class="home-award-editorial-card">
+              <div class="award-editorial-icon" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+              </div>
+              <span class="award-editorial-tag">Engineering Benchmark</span>
+              <h3 class="award-editorial-title">ISI-Certified Build Quality</h3>
+              <p class="award-editorial-desc">Built to stringent civil engineering codes with ISI-certified electrical systems and architectural-grade fittings.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           06. CALL TO ACTION SECTION (Seamless Stone, Foliage Pillar & Timber Slats)
+           ========================================================================== -->
+      <section id="enquiry-cta" class="home-closing-cta">
+        <div class="container fadeUpAnimation">
+          <span class="heading-eyebrow">CONNECT WITH THE AVENUE</span>
+          <div class="cta-diamond-accent">
+            <span class="diamond-line"></span>
+            <span class="diamond-gem">&#9670;</span>
+            <span class="diamond-line"></span>
+          </div>
+          <h2>SHAPING ARCHITECTURAL LANDMARKS IN NASHIK</h2>
+          <p>Explore exclusive residential sanctuaries and premium commercial addresses designed for distinction.</p>
+          <div class="home-closing-actions">
+            <a href="contact.html" class="cta-rectangle">ENQUIRE NOW &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           HOMEPAGE OTP-VERIFIED ENQUIRY SECTION (Positioned immediately before footer)
+           ========================================================================== -->
+      <section id="home-enquiry" class="home-enquiry-section" aria-labelledby="homeEnquiryHeading">
+        <div class="home-enquiry-container fadeUpAnimation">
+          <div class="editorial-group-title home-enquiry-header">
+            <span class="heading-eyebrow">DIRECT ENQUIRY &amp; CALLBACK</span>
+            <h2 id="homeEnquiryHeading">Let&rsquo;s Find Your Perfect Space</h2>
+            <div class="title-diamond-accent">
+              <span class="diamond-line"></span>
+              <span class="diamond-gem">&#9670;</span>
+              <span class="diamond-line"></span>
+            </div>
+            <p class="home-enquiry-subtitle">Tell us what you&rsquo;re looking for. Our team will help you find the right property.</p>
+          </div>
+
+          <div class="avenue-enquiry-card">
+            <div id="homeEnquiryMount" class="avenue-otp-enquiry-mount" data-enquiry-source="homepage"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ==========================================================================
+       07. LUXURY ARCHITECTURAL FOOTER
+       ========================================================================== -->
+  <footer class="site-footer projects-site-footer avenue-luxury-footer">
+    <div class="avenue-footer-container">
+      <div class="avenue-footer-grid">
+        <!-- Brand & Intro Column -->
+        <div class="avenue-footer-brand">
+          <a href="index.html" class="avenue-footer-logo" aria-label="The Avenue Builders &amp; Developers">
+            <img src="assets/The-Avenue-Builders-Developers-white-1024x425.png" alt="The Avenue Builders &amp; Developers" />
+          </a>
+          <p class="avenue-footer-intro">
+            Established in 2019 in Nashik, crafting distinctive residential sanctuaries and commercial landmarks built on trust and enduring architectural value.
+          </p>
+          <div class="avenue-footer-socials">
+            <a href="https://www.facebook.com/premium.business.spaces" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="avenue-social-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/theavenuebuilders/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="avenue-social-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@TheAvenueNashik" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="avenue-social-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43zM9.75 15.02V8.5l5.75 3.26-5.75 3.26z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Company Links -->
+        <div class="avenue-footer-col">
+          <h4 class="avenue-footer-heading">Company</h4>
+          <ul class="avenue-footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="index.html#facts-figures">Facts &amp; Figures</a></li>
+            <li><a href="index.html#awards-certifications">Awards &amp; Certifications</a></li>
+            <li><a href="services.html">Insights</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Project Links -->
+        <div class="avenue-footer-col">
+          <h4 class="avenue-footer-heading">Projects</h4>
+          <ul class="avenue-footer-links">
+            <li><a href="projects.html#completed">Our Legacy</a></li>
+            <li><a href="projects.html#ongoing">Ongoing Projects</a></li>
+            <li><a href="projects.html#layouts">Completed Projects</a></li>
+          </ul>
+        </div>
+
+        <!-- Corporate Office -->
+        <div class="avenue-footer-col">
+          <h4 class="avenue-footer-heading">Headquarters</h4>
+          <p class="avenue-footer-address">
+            Shop No 1, The Avenue, Chowk No 1,<br>
+            Behind Prakash Petrol Pump,<br>
+            Govind Nagar, Nashik, Maharashtra 422009
+          </p>
+          <p class="avenue-footer-hours">Mon &ndash; Sun: 9:30 AM to 7:00 PM</p>
+        </div>
+
+        <!-- Direct Contact -->
+        <div class="avenue-footer-col">
+          <h4 class="avenue-footer-heading">Connect</h4>
+          <ul class="avenue-footer-contact">
+            <li><a href="tel:9373632323">+91 9373632323</a></li>
+            <li><a href="tel:9175936496">+91 9175936496</a></li>
+            <li><a href="mailto:theavenuensk@gmail.com">theavenuensk@gmail.com</a></li>
+            <li><a href="mailto:info@theavenue.co.in">info@theavenue.co.in</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="avenue-footer-bottom">
+        <p>&copy; 2026 The Avenue Builders and Developers. All Rights Reserved.</p>
+        <a href="contact.html" class="avenue-footer-cta-link">Enquire for Private Viewing &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

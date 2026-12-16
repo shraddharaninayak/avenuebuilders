@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Enquiry Management Console | The Avenue Builders &amp; Developers</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --forest: #162a1e;
+      --forest-dark: #0f1d14;
+      --gold: #c5a880;
+      --gold-light: #ecdcc7;
+      --stone: #f6f2ea;
+      --ivory: #fbf9f5;
+      --ink: #1e2420;
+      --muted: #676056;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--stone);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    .admin-topbar {
+      background: var(--forest-dark);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(197, 168, 128, 0.35);
+      padding: 14px clamp(16px, 4vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .admin-brand img {
+      height: 36px;
+      width: auto;
+    }
+
+    .admin-brand-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border-left: 1px solid rgba(197, 168, 128, 0.35);
+      padding-left: 14px;
+    }
+
+    .admin-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .admin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 3px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(197, 168, 128, 0.55);
+      background: transparent;
+      color: #ffffff;
+      transition: all 0.2s ease;
+    }
+
+    .admin-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--forest-dark);
+    }
+
+    .admin-btn-primary {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    .admin-btn-primary:hover {
+      background: #203c2b;
+      border-color: #203c2b;
+      color: #ffffff;
+    }
+
+    .admin-btn-gold {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--forest-dark);
+    }
+
+    .admin-btn-gold:hover {
+      background: #b69467;
+      border-color: #b69467;
+    }
+
+    .admin-main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 36px clamp(16px, 4vw, 40px) 60px clamp(16px, 4vw, 40px);
+    }
+
+    /* Login Card */
+    .admin-login-wrap {
+      max-width: 440px;
+      margin: 60px auto;
+      background: var(--ivory);
+      border: 1px solid rgba(197, 168, 128, 0.55);
+      border-radius: 4px;
+      padding: 34px 32px;
+      box-shadow: 0 14px 36px rgba(22, 42, 30, 0.08);
+    }
+
+    .admin-eyebrow {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8b6f45;
+      margin-bottom: 6px;
+    }
+
+    .admin-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.95rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin: 0 0 8px 0;
+    }
+
+    .admin-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0 0 22px 0;
+    }
+
+    .admin-field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+      margin-bottom: 8px;
+    }
+
+    .admin-field input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid rgba(197, 168, 128, 0.65);
+      border-radius: 3px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .admin-field input:focus {
+      outline: none;
+      border-color: var(--forest);
+    }
+
+    .admin-alert {
+      font-size: 0.82rem;
+      padding: 10px 12px;
+      border-radius: 3px;
+      margin-top: 14px;
+      display: none;
+    }
+
+    .admin-alert.is-error {
+      display: block;
+      background: #fdecea;
+      border: 1px solid #f5b7b1;
+      color: #b91c1c;
+    }
+
+    /* Dashboard */
+    .admin-dashboard[hidden],
+    .admin-login-wrap[hidden] {
+      display: none !important;
+    }
+
+    .admin-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .admin-stat-card {
+      background: var(--ivory);
+      border: 1px solid rgba(197, 168, 128, 0.45);
+      border-radius: 4px;
+      padding: 18px 20px;
+    }
+
+    .admin-stat-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7c643f;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .admin-stat-val {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.1;
+    }
+
+    .admin-filters-bar {
+      background: var(--ivory);
+      border: 1px solid rgba(197, 168, 128, 0.45);
+      border-radius: 4px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .admin-filters-bar input,
+    .admin-filters-bar select {
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid rgba(197, 168, 128, 0.6);
+      border-radius: 3px;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      color: var(--ink);
+    }
+
+    .admin-filters-bar input {
+      flex: 1 1 240px;
+    }
+
+    .admin-table-card {
+      background: var(--ivory);
+      border: 1px solid rgba(197, 168, 128, 0.45);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(22, 42, 30, 0.05);
+    }
+
+    .admin-table-scroll {
+      overflow-x: auto;
+    }
+
+    table.admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.84rem;
+    }
+
+    .admin-table thead th {
+      background: var(--forest);
+      color: var(--gold-light);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 14px 14px;
+      white-space: nowrap;
+    }
+
+    .admin-table tbody tr {
+      border-bottom: 1px solid rgba(197, 168, 128, 0.28);
+    }
+
+    .admin-table tbody tr:hover {
+      background: rgba(197, 168, 128, 0.08);
+    }
+
+    .admin-table tbody td {
+      padding: 13px 14px;
+      vertical-align: top;
+    }
+
+    .admin-ref {
+      font-weight: 700;
+      color: var(--forest);
+      white-space: nowrap;
+      font-size: 0.8rem;
+    }
+
+    .admin-date {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+
+    .admin-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .badge-res { background: #e6f4ea; color: #166534; }
+    .badge-com { background: #fff4e5; color: #b45309; }
+
+    .admin-status-select {
+      padding: 5px 8px;
+      border: 1px solid rgba(197, 168, 128, 0.7);
+      border-radius: 3px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--forest);
+      background: #ffffff;
+    }
+
+    .admin-empty {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .admin-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="admin-topbar">
+    <div class="admin-brand">
+      <a href="index.html" aria-label="Return to The Avenue website">
+        <img src="assets/The-Avenue-Builders-Developers-white-1024x425.png" alt="The Avenue Builders &amp; Developers" />
+      </a>
+      <span class="admin-brand-tag">Enquiry Management</span>
+    </div>
+    <div class="admin-topbar-actions">
+      <a href="index.html" class="admin-btn">View Website</a>
+      <button type="button" id="adminLogoutBtn" class="admin-btn" hidden>Sign Out</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <!-- Login View -->
+    <section id="adminLoginSection" class="admin-login-wrap" aria-label="Company Admin Sign In">
+      <span class="admin-eyebrow">Protected Access</span>
+      <h1 class="admin-title">Enquiries Console</h1>
+      <p class="admin-sub">Sign in with your corporate admin password configured in <code>.env</code> to view OTP-verified customer enquiries.</p>
+      <form id="adminLoginForm">
+        <div class="admin-field">
+          <label for="adminPasswordInput">Admin Password</label>
+          <input type="password" id="adminPasswordInput" required placeholder="Enter admin password" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="admin-btn admin-btn-primary" style="width: 100%; justify-content: center;">Sign In to Dashboard</button>
+        <div id="adminLoginAlert" class="admin-alert" role="alert"></div>
+      </form>
+    </section>
+
+    <!-- Authenticated Dashboard View -->
+    <section id="adminDashboardSection" class="admin-dashboard" hidden aria-label="Customer Enquiries List">
+      <div class="admin-header-row">
+        <div>
+          <span class="admin-eyebrow">Verified Lead Repository</span>
+          <h1 class="admin-title">Customer Enquiries</h1>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" id="adminRefreshBtn" class="admin-btn admin-btn-primary">Refresh</button>
+          <a href="/api/admin/enquiries/export.csv" id="adminExportBtn" class="admin-btn admin-btn-gold">Export CSV</a>
+        </div>
+      </div>
+
+      <div class="admin-stats-grid">
+        <div class="admin-stat-card">
+          <span class="admin-stat-label">Total Verified Enquiries</span>
+          <strong class="admin-stat-val" id="statTotal">0</strong>
+        </div>
+        <div class="admin-stat-card">
+          <span class="admin-stat-label">New Leads</span>
+          <strong class="admin-stat-val" id="statNew">0</strong>
+        </div>
+        <div class="admin-stat-card">
+          <span class="admin-stat-label">Residential</span>
+          <strong class="admin-stat-val" id="statResidential">0</strong>
+        </div>
+        <div class="admin-stat-card">
+          <span class="admin-stat-label">Commercial</span>
+          <strong class="admin-stat-val" id="statCommercial">0</strong>
+        </div>
+      </div>
+
+      <div class="admin-filters-bar">
+        <input type="search" id="filterSearch" placeholder="Search by name, mobile, email, project or reference ID..." aria-label="Search enquiries" />
+        <select id="filterPropertyType" aria-label="Filter by Property Type">
+          <option value="">All Property Types</option>
+          <option value="Residential">Residential</option>
+          <option value="Commercial">Commercial</option>
+        </select>
+        <select id="filterStatus" aria-label="Filter by Status">
+          <option value="">All Statuses</option>
+          <option value="New">New</option>
+          <option value="Contacted">Contacted</option>
+          <option value="Site Visit Scheduled">Site Visit Scheduled</option>
+          <option value="Closed">Closed</option>
+        </select>
+      </div>
+
+      <div class="admin-table-card">
+        <div class="admin-table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Reference &amp; Date</th>
+                <th>Visitor</th>
+                <th>Contact (OTP Verified)</th>
+                <th>Project &amp; Type</th>
+                <th>Message</th>
+                <th>Source</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="adminEnquiriesTbody">
+              <tr><td colspan="7" class="admin-empty">Loading enquiries...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const loginSection = document.getElementById('adminLoginSection');
+      const dashboardSection = document.getElementById('adminDashboardSection');
+      const logoutBtn = document.getElementById('adminLogoutBtn');
+      const loginForm = document.getElementById('adminLoginForm');
+      const passwordInput = document.getElementById('adminPasswordInput');
+      const loginAlert = document.getElementById('adminLoginAlert');
+
+      const searchInput = document.getElementById('filterSearch');
+      const typeSelect = document.getElementById('filterPropertyType');
+      const statusSelect = document.getElementById('filterStatus');
+      const refreshBtn = document.getElementById('adminRefreshBtn');
+      const tbody = document.getElementById('adminEnquiriesTbody');
+
+      const escapeHtml = (str) => String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+      const formatIst = (iso) => {
+        try {
+          return new Intl.DateTimeFormat('en-IN', {
+            dateStyle: 'medium',
+            timeStyle: 'short',
+            timeZone: 'Asia/Kolkata'
+          }).format(new Date(iso));
+        } catch {
+          return iso;
+        }
+      };
+
+      const setAuthState = (authenticated) => {
+        loginSection.hidden = authenticated;
+        dashboardSection.hidden = !authenticated;
+        logoutBtn.hidden = !authenticated;
+        if (authenticated) {
+          loadEnquiries();
+        }
+      };
+
+      const loadEnquiries = async () => {
+        const params = new URLSearchParams();
+        if (searchInput.value.trim()) params.set('search', searchInput.value.trim());
+        if (typeSelect.value) params.set('propertyType', typeSelect.value);
+        if (statusSelect.value) params.set('status', statusSelect.value);
+
+        const res = await fetch(`/api/admin/enquiries?${params.toString()}`);
+        if (res.status === 401) {
+          setAuthState(false);
+          return;
+        }
+        const data = await res.json();
+        if (!data.ok) return;
+
+        const stats = data.stats || {};
+        document.getElementById('statTotal').textContent = stats.total || 0;
+        document.getElementById('statNew').textContent = stats.newCount || 0;
+        document.getElementById('statResidential').textContent = stats.residentialCount || 0;
+        document.getElementById('statCommercial').textContent = stats.commercialCount || 0;
+
+        if (!data.enquiries.length) {
+          tbody.innerHTML = '<tr><td colspan="7" class="admin-empty">No matching enquiries found.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = data.enquiries.map((item) => `
+          <tr>
+            <td>
+              <div class="admin-ref">${escapeHtml(item.reference_id)}</div>
+              <div class="admin-date">${escapeHtml(formatIst(item.created_at))}</div>
+            </td>
+            <td><strong>${escapeHtml(item.full_name)}</strong></td>
+            <td>
+              <div>+${escapeHtml(item.mobile)}</div>
+              <div class="admin-date">${escapeHtml(item.email)}</div>
+            </td>
+            <td>
+              <div>${escapeHtml(item.interested_project)}</div>
+              <div style="margin-top:4px;">
+                <span class="admin-badge ${item.property_type === 'Commercial' ? 'badge-com' : 'badge-res'}">
+                  ${escapeHtml(item.property_type)}
+                </span>
+              </div>
+            </td>
+            <td style="max-width:260px;">${item.message ? escapeHtml(item.message) : '<span style="color:#8a8275;">—</span>'}</td>
+            <td>${escapeHtml(item.source === 'navbar-modal' ? 'Navbar Modal' : 'Homepage Form')}</td>
+            <td>
+              <select class="admin-status-select" data-id="${item.id}" aria-label="Status for ${escapeHtml(item.full_name)}">
+                ${['New', 'Contacted', 'Site Visit Scheduled', 'Closed'].map((opt) =>
+                  `<option value="${opt}" ${item.status === opt ? 'selected' : ''}>${opt}</option>`
+                ).join('')}
+              </select>
+            </td>
+          </tr>
+        `).join('');
+
+        tbody.querySelectorAll('.admin-status-select').forEach((sel) => {
+          sel.addEventListener('change', async () => {
+            const id = sel.getAttribute('data-id');
+            await fetch(`/api/admin/enquiries/${id}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ status: sel.value })
+            });
+            loadEnquiries();
+          });
+        });
+      };
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        loginAlert.className = 'admin-alert';
+        loginAlert.textContent = '';
+
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: passwordInput.value })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          loginAlert.textContent = data.error || 'Unable to sign in.';
+          loginAlert.className = 'admin-alert is-error';
+          return;
+        }
+        passwordInput.value = '';
+        setAuthState(true);
+      });
+
+      logoutBtn.addEventListener('click', async () => {
+        await fetch('/api/admin/logout', { method: 'POST' });
+        setAuthState(false);
+      });
+
+      let debounceTimer = null;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(loadEnquiries, 220);
+      });
+      typeSelect.addEventListener('change', loadEnquiries);
+      statusSelect.addEventListener('change', loadEnquiries);
+      refreshBtn.addEventListener('click', loadEnquiries);
+
+      fetch('/api/admin/session')
+        .then((r) => r.json())
+        .then((data) => setAuthState(Boolean(data.authenticated)))
+        .catch(() => setAuthState(false));
+    });
+  </script>
+</body>
+</html>

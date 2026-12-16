@@ -2,11 +2,17 @@
   "name": "avenuebuilders",
   "private": true,
   "version": "1.0.0",
-  "type": "module",
+  "description": "The Avenue Builders & Developers website with MSG91 SMS OTP verification, enquiry database, Admin Dashboard, Home Loan Calculator, and Insights.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "start": "node server.js",
+    "build": "node scripts/build-dist.mjs",
+    "build:vite": "vite build",
+    "dev": "node server.js",
+    "test": "node tests/otp-enquiry.test.js"
   },
   "dependencies": {
     "react": "^19.3.1",

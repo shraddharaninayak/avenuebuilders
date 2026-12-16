@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Home Loan Calculator | The Avenue Builders &amp; Developers (TABD)</title>
+  <meta name="description" content="Calculate your monthly home loan EMI, down payment, total interest payable, and payment breakdown with The Avenue Builders &amp; Developers' interactive Home Loan Calculator." />
+
+  <!-- Website Favicon -->
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+
+  <!-- Typography: Cormorant Garamond + Philosopher + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="calculator-page">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header id="header" class="site-header" role="banner">
+    <div class="menu-container">
+      <div class="menu-logo">
+        <a href="index.html" aria-label="The Avenue Builders &amp; Developers">
+          <img src="assets/The-Avenue-Builders-Developers-white-1024x425.png" alt="The Avenue Builders &amp; Developers Logo" class="brand-logo-img" />
+        </a>
+      </div>
+
+      <div class="header-right-actions">
+        <nav class="desktop-nav" aria-label="Primary Navigation">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="about.html" class="nav-link">About Us</a>
+            </li>
+            <li class="nav-item nav-item-dropdown">
+              <a href="projects.html" class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+                <span>Projects</span>
+                <svg class="nav-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </a>
+              <div class="nav-dropdown-menu" role="menu" aria-label="Projects Categories">
+                <a href="projects.html#completed" class="nav-dropdown-link" role="menuitem">
+                  <span class="dropdown-link-title">Our Legacy</span>
+                  <span class="dropdown-link-sub">Delivered Milestones</span>
+                </a>
+                <a href="projects.html#ongoing" class="nav-dropdown-link" role="menuitem">
+                  <span class="dropdown-link-title">Ongoing Projects</span>
+                  <span class="dropdown-link-sub">Active Developments</span>
+                </a>
+                <a href="projects.html#layouts" class="nav-dropdown-link" role="menuitem">
+                  <span class="dropdown-link-title">Completed Projects</span>
+                  <span class="dropdown-link-sub">Clear Title NA Layouts</span>
+                </a>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a href="index.html#facts-figures" class="nav-link">Facts &amp; Figures</a>
+            </li>
+            <li class="nav-item">
+              <a href="index.html#awards-certifications" class="nav-link">Awards &amp; Certifications</a>
+            </li>
+            <li class="nav-item">
+              <a href="home-loan-calculator.html" class="nav-link active" aria-current="page">Home Loan Calculator</a>
+            </li>
+            <li class="nav-item">
+              <a href="services.html" class="nav-link">Insights</a>
+            </li>
+            <li class="nav-item">
+              <a href="contact.html" class="nav-link">Contact</a>
+            </li>
+          </ul>
+        </nav>
+
+        <a href="contact.html" class="btn-header-enquire">
+          <span class="btn-enquire-desktop">Enquire Now</span>
+          <span class="btn-contact-mobile">Enquire</span>
+        </a>
+
+        <div class="menu-cta">
+          <button type="button" class="menu-cta-menu-hamburger" aria-label="Toggle Full Navigation Menu" aria-expanded="false" aria-controls="headerMenuSlide">
+            <span></span>
+            <span></span>
+            <span class="hamburger-bar-3"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SPLIT-PANEL LUXURY NAVIGATION DRAWER -->
+  <div id="headerMenuSlide" aria-hidden="true">
+    <div class="menu-split-grid">
+      <!-- Left Panel: Brand Logo + Numbered Nav Menu Items (01 - 07) -->
+      <div class="menu-panel-nav">
+        <div class="menu-nav-top">
+          <div class="menu-nav-brand-wrap">
+            <div class="menu-slide-brand">
+              <a href="index.html" aria-label="The Avenue Builders &amp; Developers">
+                <img src="assets/The-Avenue-Builders-Developers-white-1024x425.png" alt="The Avenue Builders &amp; Developers" />
+              </a>
+            </div>
+            <span class="menu-nav-tagline">Architectural Landmarks &bull; Est. 2019</span>
+          </div>
+          <button type="button" class="menu-close-trigger menu-mobile-close-btn" aria-label="Close Navigation Menu">
+            <span class="close-symbol">&times;</span>
+            <span class="close-label">CLOSE</span>
+          </button>
+        </div>
+
+        <ul class="menu-list">
+          <li class="menu-item">
+            <a href="about.html" class="menu-link">
+              <span class="nav-idx">01</span>
+              <span class="nav-title">About Us</span>
+            </a>
+          </li>
+          <li class="menu-item menu-item-accordion">
+            <button type="button" class="menu-link menu-accordion-toggle" aria-expanded="false">
+              <span class="nav-idx">02</span>
+              <span class="nav-title">Projects</span>
+              <svg class="menu-accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <ul class="menu-sublist">
+              <li><a href="projects.html#completed" class="menu-sublink">Our Legacy</a></li>
+              <li><a href="projects.html#ongoing" class="menu-sublink">Ongoing Projects</a></li>
+              <li><a href="projects.html#layouts" class="menu-sublink">Completed Projects</a></li>
+              <li><a href="projects.html" class="menu-sublink menu-sublink-all">View All Projects &rarr;</a></li>
+            </ul>
+          </li>
+          <li class="menu-item">
+            <a href="index.html#facts-figures" class="menu-link">
+              <span class="nav-idx">03</span>
+              <span class="nav-title">Facts &amp; Figures</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="index.html#awards-certifications" class="menu-link">
+              <span class="nav-idx">04</span>
+              <span class="nav-title">Awards &amp; Certifications</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="home-loan-calculator.html" class="menu-link active" aria-current="page">
+              <span class="nav-idx">05</span>
+              <span class="nav-title">Home Loan Calculator</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="services.html" class="menu-link">
+              <span class="nav-idx">06</span>
+              <span class="nav-title">Insights</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="contact.html" class="menu-link">
+              <span class="nav-idx">07</span>
+              <span class="nav-title">Contact</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="menu-mobile-enquire">
+          <a href="contact.html" class="btn-header-enquire">Enquire Now</a>
+        </div>
+
+        <div class="menu-panel-nav-footer">
+          <p class="menu-subtext">Nashik&rsquo;s Premier Real Estate Development Group</p>
+        </div>
+      </div>
+
+      <!-- Right Panel: Architectural Visual + Close Button + Action Pills + Official Contact Info -->
+      <div class="menu-panel-action">
+        <div class="menu-action-bg" style="background-image: url('assets/hero-commercial-avenue.jpg');"></div>
+        <div class="menu-action-overlay"></div>
+
+        <div class="menu-action-header">
+          <button type="button" class="menu-close-trigger" aria-label="Close Navigation Menu">
+            <span class="close-symbol">&times;</span>
+            <span class="close-label">CLOSE</span>
+          </button>
+        </div>
+
+        <div class="menu-action-body">
+          <div class="menu-action-pills">
+            <a href="projects.html" class="action-pill pill-primary">
+              <span class="pill-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              </span>
+              <span>START WITH A FLOOR PLAN</span>
+            </a>
+            <a href="contact.html" class="action-pill pill-secondary">
+              <span class="pill-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span>TALK TO OUR TEAM</span>
+            </a>
+          </div>
+
+          <div class="menu-action-contact">
+            <span class="contact-eyebrow">CONTACT</span>
+            <div class="contact-meta-row">
+              <span class="contact-meta-label">PHONE:</span>
+              <span class="contact-meta-val"><a href="tel:9373632323">+91 9373632323</a> / <a href="tel:9175936496">+91 9175936496</a></span>
+            </div>
+            <div class="contact-meta-row">
+              <span class="contact-meta-label">EMAIL:</span>
+              <span class="contact-meta-val"><a href="mailto:theavenuensk@gmail.com">theavenuensk@gmail.com</a></span>
+            </div>
+            <div class="contact-meta-row">
+              <span class="contact-meta-label">HOURS:</span>
+              <span class="contact-meta-val">MON to SUN: 9:30 AM to 7:00 PM</span>
+            </div>
+            <div class="contact-meta-row">
+              <span class="contact-meta-label">ADDRESS:</span>
+              <span class="contact-meta-val">Corporate Headquarters, The Avenue, Govind Nagar, Nashik</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlaySlide"></div>
+
+  <main id="pageContent">
+    <!-- 1. HERO SECTION -->
+    <section class="projects-editorial-hero loan-editorial-hero">
+      <div class="projects-hero-backdrop" aria-hidden="true"></div>
+      <div class="container">
+        <div class="projects-hero-inner fadeUpAnimation">
+          <div class="projects-hero-accent-line"></div>
+          <span class="heading-eyebrow">HOME LOAN PLANNING &amp; EMI ADVISORY</span>
+          <h1 class="projects-hero-title loan-hero-title">Find Your Dream Home Within Your Budget</h1>
+          <div class="title-diamond-accent">
+            <span class="diamond-line"></span>
+            <span class="diamond-gem">&#9670;</span>
+            <span class="diamond-line"></span>
+          </div>
+          <p class="projects-hero-desc loan-hero-desc">Plan your home purchase with confidence. Calculate your monthly EMI and explore the possibilities of owning your dream home.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2, 3, 4 & 5. CONTINUOUS STONE & FOLIAGE ENVIRONMENT -->
+    <section class="loan-editorial-section" aria-label="Interactive Home Loan Calculator">
+      <div class="container">
+
+        <div class="loan-calculator-grid" id="homeLoanCalculator">
+          <!-- LEFT: INTERACTIVE LOAN PARAMETERS -->
+          <div class="loan-inputs-card fadeUpAnimation">
+            <div class="loan-card-header">
+              <div>
+                <span class="loan-eyebrow">Loan Parameters</span>
+                <h2 class="loan-section-heading">Configure Your Home Loan</h2>
+              </div>
+              <button type="button" id="resetLoanCalculator" class="loan-reset-btn" aria-label="Reset calculator inputs to default values">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="1 4 1 10 7 10"></polyline>
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                </svg>
+                <span>Reset Calculator</span>
+              </button>
+            </div>
+
+            <form id="loanCalculatorForm" novalidate autocomplete="off">
+              <!-- A. Property Value -->
+              <div class="loan-field-group">
+                <div class="loan-field-top">
+                  <label for="propertyValueInput" class="loan-field-label">
+                    <span>Property Value</span>
+                    <span class="loan-field-hint" id="propertyValueScaleLabel">&#8377; 85.00 Lakhs</span>
+                  </label>
+                  <div class="loan-input-box loan-input-currency">
+                    <span class="loan-prefix" aria-hidden="true">&#8377;</span>
+                    <input
+                      type="text"
+                      id="propertyValueInput"
+                      inputmode="numeric"
+                      value="85,00,000"
+                      aria-describedby="propertyValueError"
+                    />
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  id="propertyValueRange"
+                  class="loan-range-slider"
+                  min="500000"
+                  max="100000000"
+                  step="100000"
+                  value="8500000"
+                  aria-label="Property Value slider"
+                />
+                <div class="loan-range-scale" aria-hidden="true">
+                  <span>&#8377; 5L</span>
+                  <span>&#8377; 2.5Cr</span>
+                  <span>&#8377; 5Cr</span>
+                  <span>&#8377; 10Cr</span>
+                </div>
+                <p class="loan-validation-msg" id="propertyValueError" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- B. Down Payment -->
+              <div class="loan-field-group">
+                <div class="loan-field-top">
+                  <label for="downPaymentAmountInput" class="loan-field-label">
+                    <span>Down Payment</span>
+                    <span class="loan-field-hint" id="downPaymentSummaryLabel">&#8377; 17,00,000 (20.0%)</span>
+                  </label>
+                  <div class="loan-downpayment-inputs">
+                    <div class="loan-input-box loan-input-currency loan-input-dp-amt">
+                      <span class="loan-prefix" aria-hidden="true">&#8377;</span>
+                      <input
+                        type="text"
+                        id="downPaymentAmountInput"
+                        inputmode="numeric"
+                        value="17,00,000"
+                        aria-label="Down Payment Amount in Rupees"
+                        aria-describedby="downPaymentError"
+                      />
+                    </div>
+                    <div class="loan-input-box loan-input-percent">
+                      <input
+                        type="number"
+                        id="downPaymentPercentInput"
+                        min="0"
+                        max="90"
+                        step="1"
+                        value="20"
+                        aria-label="Down Payment Percentage"
+                        aria-describedby="downPaymentError"
+                      />
+                      <span class="loan-suffix" aria-hidden="true">%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="loan-pct-pills" role="group" aria-label="Quick down payment percentages">
+                  <button type="button" class="loan-pct-pill" data-pct="10">10%</button>
+                  <button type="button" class="loan-pct-pill" data-pct="15">15%</button>
+                  <button type="button" class="loan-pct-pill active" data-pct="20">20%</button>
+                  <button type="button" class="loan-pct-pill" data-pct="25">25%</button>
+                  <button type="button" class="loan-pct-pill" data-pct="30">30%</button>
+                </div>
+
+                <input
+                  type="range"
+                  id="downPaymentPercentRange"
+                  class="loan-range-slider"
+                  min="0"
+                  max="90"
+                  step="1"
+                  value="20"
+                  aria-label="Down Payment Percentage slider"
+                />
+                <div class="loan-range-scale" aria-hidden="true">
+                  <span>0%</span>
+                  <span>30%</span>
+                  <span>60%</span>
+                  <span>90%</span>
+                </div>
+                <p class="loan-validation-msg" id="downPaymentError" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- C. Calculated Loan Amount Summary -->
+              <div class="loan-principal-banner" aria-live="polite">
+                <div class="loan-principal-left">
+                  <span class="loan-principal-tag">Calculated Loan Amount (Principal)</span>
+                  <span class="loan-principal-formula">Property Value &minus; Down Payment</span>
+                </div>
+                <div class="loan-principal-right">
+                  <strong id="calculatedLoanAmount" class="loan-principal-value">&#8377; 68,00,000</strong>
+                  <span id="loanLtvLabel" class="loan-ltv-chip">80.0% LTV</span>
+                </div>
+              </div>
+
+              <!-- D. Interest Rate -->
+              <div class="loan-field-group">
+                <div class="loan-field-top">
+                  <label for="interestRateInput" class="loan-field-label">
+                    <span>Interest Rate (p.a.)</span>
+                    <span class="loan-field-hint" id="interestTypeHint">Standard Reducing Balance</span>
+                  </label>
+                  <div class="loan-input-box loan-input-rate">
+                    <input
+                      type="number"
+                      id="interestRateInput"
+                      min="0"
+                      max="25"
+                      step="0.05"
+                      value="8.5"
+                      aria-describedby="interestRateError"
+                    />
+                    <span class="loan-suffix" aria-hidden="true">%</span>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  id="interestRateRange"
+                  class="loan-range-slider"
+                  min="0"
+                  max="20"
+                  step="0.05"
+                  value="8.5"
+                  aria-label="Annual Interest Rate slider"
+                />
+                <div class="loan-range-scale" aria-hidden="true">
+                  <span>0%</span>
+                  <span>5%</span>
+                  <span>10%</span>
+                  <span>15%</span>
+                  <span>20%</span>
+                </div>
+                <p class="loan-validation-msg" id="interestRateError" role="alert" aria-live="polite"></p>
+              </div>
+
+              <!-- E. Loan Tenure -->
+              <div class="loan-field-group loan-field-last">
+                <div class="loan-field-top">
+                  <label for="loanTenureInput" class="loan-field-label">
+                    <span>Loan Tenure</span>
+                    <span class="loan-field-hint" id="loanMonthsLabel">240 Monthly Instalments</span>
+                  </label>
+                  <div class="loan-input-box loan-input-tenure">
+                    <input
+                      type="number"
+                      id="loanTenureInput"
+                      min="1"
+                      max="30"
+                      step="1"
+                      value="20"
+                      aria-describedby="loanTenureError"
+                    />
+                    <span class="loan-suffix" aria-hidden="true">Yrs</span>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  id="loanTenureRange"
+                  class="loan-range-slider"
+                  min="1"
+                  max="30"
+                  step="1"
+                  value="20"
+                  aria-label="Loan Tenure in Years slider"
+                />
+                <div class="loan-range-scale" aria-hidden="true">
+                  <span>1 Yr</span>
+                  <span>10 Yrs</span>
+                  <span>20 Yrs</span>
+                  <span>30 Yrs</span>
+                </div>
+                <p class="loan-validation-msg" id="loanTenureError" role="alert" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+
+          <!-- RIGHT: EMI RESULTS & PAYMENT BREAKDOWN DONUT -->
+          <div class="loan-results-column fadeUpAnimation">
+            <!-- 3. EMI Results Card -->
+            <div class="loan-emi-hero-card" aria-live="polite">
+              <div class="loan-emi-top-row">
+                <div>
+                  <span class="loan-emi-eyebrow">Estimated Monthly EMI</span>
+                  <div id="monthlyEmiValue" class="loan-emi-amount">&#8377; 59,012</div>
+                </div>
+                <span class="loan-emi-badge" id="emiMetaSummary">8.50% p.a. &bull; 20 Yrs</span>
+              </div>
+
+              <div class="loan-summary-metrics">
+                <div class="loan-metric-item">
+                  <span class="loan-metric-label">Total Loan Amount</span>
+                  <strong id="totalLoanValue" class="loan-metric-val">&#8377; 68,00,000</strong>
+                </div>
+                <div class="loan-metric-item">
+                  <span class="loan-metric-label">Total Interest Payable</span>
+                  <strong id="totalInterestValue" class="loan-metric-val loan-metric-gold">&#8377; 73,62,880</strong>
+                </div>
+                <div class="loan-metric-item loan-metric-total">
+                  <span class="loan-metric-label">Total Payment (Principal + Interest)</span>
+                  <strong id="totalPaymentValue" class="loan-metric-val">&#8377; 1,41,62,880</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Payment Breakdown Donut Card -->
+            <div class="loan-breakdown-card">
+              <div class="loan-breakdown-header">
+                <span class="loan-eyebrow">Payment Breakdown</span>
+                <h3 class="loan-breakdown-title">Principal vs. Total Interest</h3>
+              </div>
+
+              <div class="loan-donut-layout">
+                <div class="loan-donut-wrap">
+                  <svg class="loan-donut-svg" viewBox="0 0 220 220" role="img" aria-label="Donut chart showing principal versus interest breakdown">
+                    <circle class="loan-donut-track" cx="110" cy="110" r="82" />
+                    <circle
+                      id="donutPrincipalArc"
+                      class="loan-donut-principal"
+                      cx="110"
+                      cy="110"
+                      r="82"
+                      transform="rotate(-90 110 110)"
+                    />
+                    <circle
+                      id="donutInterestArc"
+                      class="loan-donut-interest"
+                      cx="110"
+                      cy="110"
+                      r="82"
+                      transform="rotate(-90 110 110)"
+                    />
+                  </svg>
+                  <div class="loan-donut-center">
+                    <span class="loan-donut-center-label">Total Payable</span>
+                    <strong id="donutCenterTotal" class="loan-donut-center-val">&#8377; 1.42 Cr</strong>
+                    <span id="donutSplitRatio" class="loan-donut-center-sub">48.0% / 52.0%</span>
+                  </div>
+                </div>
+
+                <div class="loan-legend-list">
+                  <div class="loan-legend-item">
+                    <div class="loan-legend-head">
+                      <span class="loan-legend-swatch swatch-principal" aria-hidden="true"></span>
+                      <span class="loan-legend-name">Principal Amount</span>
+                      <span id="principalSharePct" class="loan-legend-pct">48.0%</span>
+                    </div>
+                    <strong id="breakdownPrincipalVal" class="loan-legend-amount">&#8377; 68,00,000</strong>
+                  </div>
+
+                  <div class="loan-legend-item">
+                    <div class="loan-legend-head">
+                      <span class="loan-legend-swatch swatch-interest" aria-hidden="true"></span>
+                      <span class="loan-legend-name">Total Interest Amount</span>
+                      <span id="interestSharePct" class="loan-legend-pct">52.0%</span>
+                    </div>
+                    <strong id="breakdownInterestVal" class="loan-legend-amount">&#8377; 73,62,880</strong>
+                  </div>
+
+                  <p class="loan-disclaimer">
+                    Figures above are indicative estimates based on standard reducing-balance computation. Actual bank sanction terms may vary by lender.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 5. CTA SECTION -->
+      <section class="home-closing-cta">
+        <div class="container fadeUpAnimation">
+          <span class="heading-eyebrow">PERSONALIZED PROPERTY ADVISORY</span>
+          <div class="cta-diamond-accent">
+            <span class="diamond-line"></span>
+            <span class="diamond-gem">&#9670;</span>
+            <span class="diamond-line"></span>
+          </div>
+          <h2>Ready to Take the Next Step?</h2>
+          <p>Let our team help you find the right property for your future.</p>
+          <div class="home-closing-actions">
+            <a href="contact.html" class="cta-rectangle">Enquire Now &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- LUXURY ARCHITECTURAL FOOTER -->
+  <footer class="site-footer avenue-luxury-footer">
+    <div class="avenue-footer-container">
+      <div class="avenue-footer-grid">
+        <div class="avenue-footer-brand">
+          <a href="index.html" class="avenue-footer-logo" aria-label="The Avenue Builders &amp; Developers">
+            <img src="assets/The-Avenue-Builders-Developers-white-1024x425.png" alt="The Avenue Builders &amp; Developers" />
+          </a>
+          <p class="avenue-footer-intro">
+            Established in 2019 in Nashik, crafting distinctive residential sanctuaries and commercial landmarks built on trust and enduring architectural value.
+          </p>
+          <div class="avenue-footer-socials">
+            <a href="https://www.facebook.com/premium.business.spaces" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="avenue-social-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/theavenuebuilders/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="avenue-social-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@TheAvenueNashik" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="avenue-social-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43zM9.75 15.02V8.5l5.75 3.26-5.75 3.26z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="avenue-footer-col">
+          <h4 class="avenue-footer-heading">Company</h4>
+          <ul class="avenue-footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="index.html#facts-figures">Facts &amp; Figures</a></li>
+            <li><a href="index.html#awards-certifications">Awards &amp; Certifications</a></li>
+            <li><a href="services.html">Insights</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="avenue-footer-col">
+          <h4 class="avenue-footer-heading">Projects</h4>
+          <ul class="avenue-footer-links">
+            <li><a href="projects.html#completed">Our Legacy</a></li>
+            <li><a href="projects.html#ongoing">Ongoing Projects</a></li>
+            <li><a href="projects.html#layouts">Completed Projects</a></li>
+          </ul>
+        </div>
+        <div class="avenue-footer-col">
+          <h4 class="avenue-footer-heading">Headquarters</h4>
+          <p class="avenue-footer-address">
+            Shop No 1, The Avenue, Chowk No 1,<br>
+            Behind Prakash Petrol Pump,<br>
+            Govind Nagar, Nashik, Maharashtra 422009
+          </p>
+          <p class="avenue-footer-hours">Mon &ndash; Sun: 9:30 AM to 7:00 PM</p>
+        </div>
+        <div class="avenue-footer-col">
+          <h4 class="avenue-footer-heading">Connect</h4>
+          <ul class="avenue-footer-contact">
+            <li><a href="tel:9373632323">+91 9373632323</a></li>
+            <li><a href="tel:9175936496">+91 9175936496</a></li>
+            <li><a href="mailto:theavenuensk@gmail.com">theavenuensk@gmail.com</a></li>
+            <li><a href="mailto:info@theavenue.co.in">info@theavenue.co.in</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="avenue-footer-bottom">
+        <p>&copy; 2026 The Avenue Builders and Developers. All Rights Reserved.</p>
+        <a href="contact.html" class="avenue-footer-cta-link">Enquire for Private Viewing &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
