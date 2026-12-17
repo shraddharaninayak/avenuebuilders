@@ -23,11 +23,11 @@
   <!-- Digital Brochure Presentation Styles -->
   <style>
     :root {
-      --bliss-brand: #784931;
-      --bliss-brand-dark: #563321;
-      --bliss-brand-light: #945d41;
-      --bliss-sand: #fbf9f6;
-      --bliss-gold: #c59b6d;
+      --bliss-brand: #3E3026;
+      --bliss-brand-dark: #3E3026;
+      --bliss-brand-light: #3E3026;
+      --bliss-sand: #F4E9DF;
+      --bliss-gold: #BE8F5E;
       --bliss-sidebar-width: 210px;
     }
 
@@ -43,8 +43,8 @@
 
     body.bliss-digital-brochure-page {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #111;
-      color: #333;
+      background-color: #3E3026;
+      color: #3E3026;
       overflow-x: hidden;
       line-height: 1.6;
     }
@@ -59,19 +59,19 @@
       bottom: 0;
       width: var(--bliss-sidebar-width);
       background-color: var(--bliss-brand);
-      color: #fff;
+      color: #F4E9DF;
       z-index: 1000;
       display: flex;
       flex-direction: column;
-      box-shadow: 4px 0 25px rgba(0, 0, 0, 0.35);
-      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 4px 0 25px rgba(62, 48, 38, 0.35);
+      border-right: 1px solid rgba(244, 233, 223, 0.08);
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .bliss-sidebar-brand {
       padding: 30px 18px 20px 18px;
       text-align: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(244, 233, 223, 0.12);
     }
 
     .bliss-emblem-wrap {
@@ -79,12 +79,12 @@
       height: 105px;
       margin: 0 auto 12px auto;
       border-radius: 50%;
-      background: radial-gradient(circle, #ffffff 65%, #f4ede6 100%);
+      background: radial-gradient(circle, #F4E9DF 65%, #EED9C8 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 12px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25), 0 0 0 3px rgba(197, 155, 109, 0.45);
+      box-shadow: 0 8px 20px rgba(62, 48, 38, 0.25), 0 0 0 3px rgba(190, 143, 94, 0.45);
       position: relative;
     }
 
@@ -93,7 +93,7 @@
       position: absolute;
       inset: -5px;
       border-radius: 50%;
-      border: 1px dashed rgba(255, 255, 255, 0.4);
+      border: 1px dashed rgba(244, 233, 223, 0.4);
       pointer-events: none;
     }
 
@@ -110,13 +110,13 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       font-weight: 700;
-      color: #fff;
+      color: #F4E9DF;
       line-height: 1.2;
     }
 
     .bliss-brand-sub {
       font-size: 0.72rem;
-      color: rgba(255, 255, 255, 0.75);
+      color: rgba(244, 233, 223, 0.75);
       letter-spacing: 1.5px;
       text-transform: uppercase;
       margin-top: 4px;
@@ -140,7 +140,7 @@
     .bliss-nav-link {
       display: block;
       padding: 14px 24px;
-      color: #eeded3;
+      color: #EED9C8;
       text-decoration: none;
       font-family: 'Philosopher', serif;
       font-size: 1.15rem;
@@ -152,16 +152,16 @@
     }
 
     .bliss-nav-link:hover {
-      color: #ffffff;
-      background-color: rgba(255, 255, 255, 0.08);
+      color: #F4E9DF;
+      background-color: rgba(244, 233, 223, 0.08);
       padding-left: 28px;
     }
 
     /* Active nav item matching video reference dotted indicator */
     .bliss-nav-link.active {
-      color: #ffffff;
-      background-color: rgba(0, 0, 0, 0.15);
-      outline: 1px dotted rgba(255, 255, 255, 0.85);
+      color: #F4E9DF;
+      background-color: rgba(62, 48, 38, 0.15);
+      outline: 1px dotted rgba(244, 233, 223, 0.85);
       outline-offset: -4px;
       font-weight: 700;
     }
@@ -178,9 +178,9 @@
 
     .bliss-sidebar-footer {
       padding: 18px 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(244, 233, 223, 0.12);
       text-align: center;
-      background: rgba(0, 0, 0, 0.15);
+      background: rgba(62, 48, 38, 0.15);
     }
 
     .bliss-return-btn {
@@ -192,20 +192,20 @@
       letter-spacing: 1.5px;
       text-transform: uppercase;
       font-weight: 600;
-      color: #ffffff;
+      color: #F4E9DF;
       text-decoration: none;
       padding: 8px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(244, 233, 223, 0.35);
       border-radius: 2px;
       transition: all 0.25s ease;
       width: 100%;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(244, 233, 223, 0.06);
     }
 
     .bliss-return-btn:hover {
-      background: #ffffff;
+      background: #F4E9DF;
       color: var(--bliss-brand);
-      border-color: #ffffff;
+      border-color: #F4E9DF;
     }
 
     /* =========================================================
@@ -219,12 +219,12 @@
       right: 0;
       height: 64px;
       background-color: var(--bliss-brand);
-      color: #fff;
+      color: #F4E9DF;
       z-index: 1001;
       padding: 0 20px;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 15px rgba(62, 48, 38, 0.3);
     }
 
     .bliss-mobile-brand {
@@ -232,14 +232,14 @@
       align-items: center;
       gap: 12px;
       text-decoration: none;
-      color: #fff;
+      color: #F4E9DF;
     }
 
     .bliss-mobile-brand-emblem {
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background: #fff;
+      background: #F4E9DF;
       padding: 4px;
       display: flex;
       align-items: center;
@@ -262,7 +262,7 @@
     .bliss-mobile-toggle {
       background: transparent;
       border: none;
-      color: #fff;
+      color: #F4E9DF;
       cursor: pointer;
       width: 40px;
       height: 40px;
@@ -277,7 +277,7 @@
       display: block;
       width: 24px;
       height: 2px;
-      background-color: #ffffff;
+      background-color: #F4E9DF;
       transition: all 0.3s ease;
     }
 
@@ -295,7 +295,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(62, 48, 38, 0.6);
       z-index: 999;
       backdrop-filter: blur(4px);
     }
@@ -307,7 +307,7 @@
       margin-left: var(--bliss-sidebar-width);
       min-height: 100vh;
       width: calc(100% - var(--bliss-sidebar-width));
-      background-color: #f7f5f2;
+      background-color: #EED9C8;
       position: relative;
     }
 
@@ -332,24 +332,24 @@
     .bliss-hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(0, 0, 0, 0.45) 0%, rgba(30, 15, 8, 0.5) 100%);
+      background: linear-gradient(135deg, rgba(62, 48, 38, 0.45) 0%, rgba(62, 48, 38, 0.5) 100%);
       z-index: 1;
     }
 
     .bliss-hero-card {
       position: relative;
       z-index: 2;
-      background: rgba(120, 73, 49, 0.65);
+      background: rgba(139, 105, 71, 0.65);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(244, 233, 223, 0.22);
       padding: 50px 60px;
       text-align: center;
       max-width: 680px;
       width: 90%;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 25px 60px rgba(62, 48, 38, 0.45);
       border-radius: 3px;
-      color: #ffffff;
+      color: #F4E9DF;
       animation: blissFadeScale 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
@@ -369,7 +369,7 @@
       font-size: 1.25rem;
       letter-spacing: 4px;
       text-transform: uppercase;
-      color: #f8dfcb;
+      color: #EED9C8;
       margin-bottom: 8px;
     }
 
@@ -379,17 +379,17 @@
       font-weight: 700;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: #ffffff;
+      color: #F4E9DF;
       line-height: 1.15;
       margin-bottom: 12px;
-      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      text-shadow: 0 4px 15px rgba(62, 48, 38, 0.3);
     }
 
     .bliss-hero-subtitle {
       font-size: 1.05rem;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(244, 233, 223, 0.9);
       margin-bottom: 24px;
       font-weight: 500;
     }
@@ -405,9 +405,9 @@
     .bliss-meta-badge {
       display: inline-block;
       padding: 6px 16px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff;
+      background: rgba(62, 48, 38, 0.35);
+      border: 1px solid rgba(244, 233, 223, 0.25);
+      color: #F4E9DF;
       font-size: 0.76rem;
       letter-spacing: 1.5px;
       text-transform: uppercase;
@@ -417,7 +417,7 @@
 
     .bliss-meta-badge.highlight {
       background: var(--bliss-gold);
-      color: #1a1a1a;
+      color: #3E3026;
       border-color: var(--bliss-gold);
       font-weight: 700;
     }
@@ -426,7 +426,7 @@
        SECTION 2: ABOUT (#about)
        ========================================================= */
     .bliss-about-section {
-      background-color: #ffffff;
+      background-color: #F4E9DF;
       padding: 100px 50px;
       position: relative;
     }
@@ -444,8 +444,8 @@
       position: relative;
       border-radius: 3px;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
-      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 20px 50px rgba(62, 48, 38, 0.12);
+      border: 1px solid rgba(62, 48, 38, 0.06);
     }
 
     .bliss-about-media img {
@@ -489,20 +489,20 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       font-weight: 600;
-      color: #555;
+      color: #3E3026;
       margin-bottom: 24px;
     }
 
     .bliss-lead-text {
       font-size: 1.05rem;
-      color: #333;
+      color: #3E3026;
       line-height: 1.8;
       margin-bottom: 18px;
     }
 
     .bliss-body-text {
       font-size: 0.95rem;
-      color: #666;
+      color: #624D3A;
       line-height: 1.75;
       margin-bottom: 28px;
     }
@@ -521,7 +521,7 @@
       align-items: center;
       gap: 10px;
       font-size: 0.92rem;
-      color: #333;
+      color: #3E3026;
       font-weight: 500;
     }
 
@@ -529,7 +529,7 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: rgba(120, 73, 49, 0.12);
+      background: rgba(139, 105, 71, 0.12);
       color: var(--bliss-brand);
       display: flex;
       align-items: center;
@@ -543,12 +543,12 @@
        SECTION 3: FEATURES (#features)
        ========================================================= */
     .bliss-features-section {
-      background: linear-gradient(180deg, rgba(20, 12, 8, 0.88) 0%, rgba(35, 20, 13, 0.92) 100%),
+      background: linear-gradient(180deg, rgba(62, 48, 38, 0.88) 0%, rgba(62, 48, 38, 0.92) 100%),
                   url('assets/hero-commercial-avenue.jpg');
       background-size: cover;
       background-position: center center;
       background-attachment: fixed;
-      color: #fff;
+      color: #F4E9DF;
       padding: 100px 50px;
       position: relative;
     }
@@ -572,7 +572,7 @@
       font-size: clamp(2rem, 3.2vw, 2.6rem);
       text-transform: uppercase;
       font-weight: 700;
-      color: #ffffff;
+      color: #F4E9DF;
       letter-spacing: 2px;
     }
 
@@ -583,13 +583,13 @@
     }
 
     .bliss-feature-card {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(244, 233, 223, 0.06);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(244, 233, 223, 0.15);
       border-radius: 4px;
       padding: 36px 32px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 15px 35px rgba(62, 48, 38, 0.25);
     }
 
     .bliss-card-header-tag {
@@ -600,7 +600,7 @@
       letter-spacing: 1.5px;
       margin-bottom: 20px;
       padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(244, 233, 223, 0.12);
     }
 
     .bliss-feature-list {
@@ -617,7 +617,7 @@
       padding-left: 24px;
       font-size: 0.94rem;
       line-height: 1.65;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(244, 233, 223, 0.88);
     }
 
     .bliss-feature-list li::before {
@@ -633,7 +633,7 @@
        SECTION 4: AMENITIES (#amenities)
        ========================================================= */
     .bliss-amenities-section {
-      background: #ffffff;
+      background: #F4E9DF;
       padding: 100px 50px;
       position: relative;
     }
@@ -664,7 +664,7 @@
       font-size: 0.95rem;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: #777;
+      color: #B19A8C;
       font-weight: 600;
     }
 
@@ -673,8 +673,8 @@
       margin-bottom: 50px;
       border-radius: 4px;
       overflow: hidden;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.1);
-      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 20px 45px rgba(62, 48, 38, 0.1);
+      border: 1px solid rgba(62, 48, 38, 0.08);
       position: relative;
     }
 
@@ -689,7 +689,7 @@
     .bliss-amenity-master-caption {
       padding: 16px 24px;
       background: var(--bliss-sand);
-      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      border-top: 1px solid rgba(62, 48, 38, 0.06);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -717,8 +717,8 @@
       border-radius: 4px;
       overflow: hidden;
       aspect-ratio: 4 / 3;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 10px 25px rgba(62, 48, 38, 0.08);
+      border: 1px solid rgba(62, 48, 38, 0.06);
       group: hover;
     }
 
@@ -737,12 +737,12 @@
     .bliss-amenity-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.1) 40%, rgba(20, 10, 5, 0.85) 100%);
+      background: linear-gradient(180deg, rgba(62, 48, 38, 0.1) 40%, rgba(62, 48, 38, 0.85) 100%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       padding: 18px 20px;
-      color: #fff;
+      color: #F4E9DF;
     }
 
     .bliss-amenity-name {
@@ -751,13 +751,13 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: #ffffff;
+      color: #F4E9DF;
       margin-bottom: 4px;
     }
 
     .bliss-amenity-desc {
       font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(244, 233, 223, 0.8);
       line-height: 1.4;
     }
 
@@ -765,12 +765,12 @@
        SECTION 5: FLOOR PLANS (#floor-plans)
        ========================================================= */
     .bliss-plans-section {
-      background: linear-gradient(180deg, rgba(15, 10, 8, 0.9) 0%, rgba(25, 15, 10, 0.92) 100%),
+      background: linear-gradient(180deg, rgba(62, 48, 38, 0.9) 0%, rgba(62, 48, 38, 0.92) 100%),
                   url('assets/hero-residential-nx.jpg');
       background-size: cover;
       background-position: center center;
       background-attachment: fixed;
-      color: #fff;
+      color: #F4E9DF;
       padding: 100px 50px;
       position: relative;
     }
@@ -795,13 +795,13 @@
       text-transform: uppercase;
       font-weight: 700;
       letter-spacing: 2px;
-      color: #ffffff;
+      color: #F4E9DF;
       margin-bottom: 10px;
     }
 
     .bliss-plans-subtitle {
       font-size: 0.96rem;
-      color: rgba(255, 255, 255, 0.75);
+      color: rgba(244, 233, 223, 0.75);
       max-width: 720px;
       margin: 0 auto;
     }
@@ -815,13 +815,13 @@
     }
 
     .bliss-plan-glass-card {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(244, 233, 223, 0.12);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(244, 233, 223, 0.25);
       border-radius: 4px;
       padding: 24px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 16px 40px rgba(62, 48, 38, 0.3);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -832,13 +832,13 @@
 
     .bliss-plan-glass-card:hover {
       transform: translateY(-8px);
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 25px 50px rgba(62, 48, 38, 0.45);
       border-color: var(--bliss-gold);
     }
 
     .bliss-plan-img-holder {
       width: 100%;
-      background: #ffffff;
+      background: #F4E9DF;
       border-radius: 2px;
       padding: 12px;
       overflow: hidden;
@@ -847,7 +847,7 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 20px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 12px rgba(62, 48, 38, 0.15);
     }
 
     .bliss-plan-img-holder img {
@@ -868,13 +868,13 @@
       font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: #ffffff;
+      color: #F4E9DF;
       margin-bottom: 8px;
     }
 
     .bliss-plan-card-specs {
       font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.75);
+      color: rgba(244, 233, 223, 0.75);
       line-height: 1.5;
       margin-bottom: 14px;
     }
@@ -903,7 +903,7 @@
       justify-content: center;
       gap: 10px;
       background-color: var(--bliss-brand);
-      color: #ffffff;
+      color: #F4E9DF;
       text-decoration: none;
       padding: 14px 34px;
       border-radius: 4px;
@@ -912,8 +912,8 @@
       font-weight: 600;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(244, 233, 223, 0.25);
+      box-shadow: 0 10px 25px rgba(62, 48, 38, 0.3);
       transition: all 0.3s ease;
       cursor: pointer;
     }
@@ -921,8 +921,8 @@
     .bliss-download-btn:hover {
       background-color: var(--bliss-brand-light);
       transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-      border-color: #ffffff;
+      box-shadow: 0 14px 30px rgba(62, 48, 38, 0.45);
+      border-color: #F4E9DF;
     }
 
     .bliss-download-btn svg {
@@ -935,8 +935,8 @@
        SECTION 6: CONTACT (#contact)
        ========================================================= */
     .bliss-contact-section {
-      background: linear-gradient(135deg, #18110d 0%, #291a13 100%);
-      color: #ffffff;
+      background: linear-gradient(135deg, #3E3026 0%, #3E3026 100%);
+      color: #F4E9DF;
       padding: 100px 50px;
       position: relative;
     }
@@ -960,14 +960,14 @@
       font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: #ffffff;
+      color: #F4E9DF;
       margin-bottom: 12px;
     }
 
     .bliss-contact-block {
       margin-bottom: 28px;
       font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(244, 233, 223, 0.85);
       line-height: 1.7;
     }
 
@@ -976,7 +976,7 @@
     }
 
     .bliss-contact-link {
-      color: rgba(255, 255, 255, 0.95);
+      color: rgba(244, 233, 223, 0.95);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -989,7 +989,7 @@
     }
 
     .bliss-contact-inline-link {
-      color: rgba(255, 255, 255, 0.95);
+      color: rgba(244, 233, 223, 0.95);
       text-decoration: none;
       transition: color 0.2s ease;
     }
@@ -1002,7 +1002,7 @@
     .bliss-rera-badge {
       display: inline-block;
       padding: 8px 14px;
-      background: rgba(197, 155, 109, 0.15);
+      background: rgba(190, 143, 94, 0.15);
       border: 1px solid var(--bliss-gold);
       color: var(--bliss-gold);
       font-size: 0.82rem;
@@ -1016,8 +1016,8 @@
     .bliss-map-col {
       border-radius: 4px;
       overflow: hidden;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 15px 35px rgba(62, 48, 38, 0.35);
+      border: 1px solid rgba(244, 233, 223, 0.15);
     }
 
     .bliss-map-col iframe {
@@ -1029,13 +1029,13 @@
 
     /* Column 3: Form */
     .bliss-form-col {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(244, 233, 223, 0.08);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(244, 233, 223, 0.15);
       border-radius: 4px;
       padding: 30px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 15px 35px rgba(62, 48, 38, 0.25);
     }
 
     .bliss-form-col form {
@@ -1047,26 +1047,26 @@
     .bliss-form-input,
     .bliss-form-textarea {
       width: 100%;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(244, 233, 223, 0.12);
+      border: 1px solid rgba(244, 233, 223, 0.22);
       border-radius: 3px;
       padding: 12px 16px;
       font-family: inherit;
       font-size: 0.92rem;
-      color: #ffffff;
+      color: #F4E9DF;
       outline: none;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .bliss-form-input::placeholder,
     .bliss-form-textarea::placeholder {
-      color: rgba(255, 255, 255, 0.55);
+      color: rgba(244, 233, 223, 0.55);
     }
 
     .bliss-form-input:focus,
     .bliss-form-textarea:focus {
       border-color: var(--bliss-gold);
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(244, 233, 223, 0.18);
     }
 
     .bliss-form-textarea {
@@ -1076,8 +1076,8 @@
 
     .bliss-form-submit-btn {
       background-color: var(--bliss-brand);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #F4E9DF;
+      border: 1px solid rgba(244, 233, 223, 0.25);
       padding: 14px 20px;
       font-family: inherit;
       font-size: 0.95rem;
@@ -1087,12 +1087,12 @@
       border-radius: 3px;
       cursor: pointer;
       transition: all 0.25s ease;
-      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 6px 15px rgba(62, 48, 38, 0.25);
     }
 
     .bliss-form-submit-btn:hover {
       background-color: var(--bliss-brand-light);
-      border-color: #ffffff;
+      border-color: #F4E9DF;
     }
 
     .bliss-form-feedback {
@@ -1105,7 +1105,7 @@
     }
     .bliss-form-feedback.success {
       display: block;
-      background: rgba(46, 125, 50, 0.25);
+      background: rgba(177, 154, 140, 0.25);
       border: 1px solid #4caf50;
       color: #a5d6a7;
     }
@@ -1119,16 +1119,16 @@
       bottom: 24px;
       width: 44px;
       height: 44px;
-      background: #1a1a1a;
+      background: #3E3026;
       color: var(--bliss-gold);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(244, 233, 223, 0.15);
       border-radius: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
       z-index: 998;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 8px 20px rgba(62, 48, 38, 0.4);
       opacity: 0;
       visibility: hidden;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1141,7 +1141,7 @@
 
     .bliss-back-to-top:hover {
       background: var(--bliss-brand);
-      color: #ffffff;
+      color: #F4E9DF;
       transform: translateY(-4px);
     }
 
@@ -1158,7 +1158,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.9);
+      background: rgba(62, 48, 38, 0.9);
       z-index: 2000;
       backdrop-filter: blur(8px);
       align-items: center;
@@ -1175,14 +1175,14 @@
 
     .bliss-modal-content {
       position: relative;
-      background: #fff;
+      background: #F4E9DF;
       border-radius: 4px;
       max-width: 95vw;
       max-height: 90vh;
       overflow: auto;
       padding: 24px;
       text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 25px 60px rgba(62, 48, 38, 0.7);
     }
 
     .bliss-modal-img {
@@ -1206,14 +1206,14 @@
       position: absolute;
       top: 14px;
       right: 18px;
-      background: rgba(0, 0, 0, 0.1);
+      background: rgba(62, 48, 38, 0.1);
       border: none;
       font-size: 1.8rem;
       line-height: 1;
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      color: #333;
+      color: #3E3026;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1223,7 +1223,7 @@
 
     .bliss-modal-close:hover {
       background: var(--bliss-brand);
-      color: #fff;
+      color: #F4E9DF;
     }
 
     /* =========================================================

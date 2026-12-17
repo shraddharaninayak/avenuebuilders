@@ -23,12 +23,12 @@
   <!-- Digital Brochure Presentation Styles for Flora (Reusing Bliss Architecture & Aesthetic) -->
   <style>
     :root {
-      --flora-brand: #0b3060;
-      --flora-brand-dark: #071f3d;
-      --flora-brand-light: #12437e;
-      --flora-sand: #f5f8fc;
-      --flora-gold: #d49b1a;
-      --flora-gold-light: #f3be48;
+      --flora-brand: #3E3026;
+      --flora-brand-dark: #3E3026;
+      --flora-brand-light: #3E3026;
+      --flora-sand: #F4E9DF;
+      --flora-gold: #BE8F5E;
+      --flora-gold-light: #BE8F5E;
       --flora-sidebar-width: 210px;
     }
 
@@ -44,8 +44,8 @@
 
     body.flora-digital-brochure-page {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #0b1a2e;
-      color: #333;
+      background-color: #3E3026;
+      color: #3E3026;
       overflow-x: hidden;
       line-height: 1.6;
     }
@@ -60,19 +60,19 @@
       bottom: 0;
       width: var(--flora-sidebar-width);
       background-color: var(--flora-brand);
-      color: #fff;
+      color: #F4E9DF;
       z-index: 1000;
       display: flex;
       flex-direction: column;
-      box-shadow: 4px 0 25px rgba(0, 0, 0, 0.4);
-      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 4px 0 25px rgba(62, 48, 38, 0.4);
+      border-right: 1px solid rgba(244, 233, 223, 0.1);
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .flora-sidebar-brand {
       padding: 30px 18px 20px 18px;
       text-align: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(244, 233, 223, 0.12);
     }
 
     .flora-emblem-wrap {
@@ -80,12 +80,12 @@
       height: 105px;
       margin: 0 auto 12px auto;
       border-radius: 50%;
-      background: radial-gradient(circle, #ffffff 68%, #f0f4fa 100%);
+      background: radial-gradient(circle, #F4E9DF 68%, #EED9C8 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 12px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 0 0 0 3px rgba(212, 155, 26, 0.5);
+      box-shadow: 0 8px 20px rgba(62, 48, 38, 0.3), 0 0 0 3px rgba(62, 48, 38, 0.5);
       position: relative;
     }
 
@@ -94,7 +94,7 @@
       position: absolute;
       inset: -5px;
       border-radius: 50%;
-      border: 1px dashed rgba(255, 255, 255, 0.45);
+      border: 1px dashed rgba(244, 233, 223, 0.45);
       pointer-events: none;
     }
 
@@ -111,13 +111,13 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       font-weight: 700;
-      color: #fff;
+      color: #F4E9DF;
       line-height: 1.2;
     }
 
     .flora-brand-sub {
       font-size: 0.72rem;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(244, 233, 223, 0.8);
       letter-spacing: 1.5px;
       text-transform: uppercase;
       margin-top: 4px;
@@ -141,7 +141,7 @@
     .flora-nav-link {
       display: block;
       padding: 14px 24px;
-      color: #dbe7f7;
+      color: #EED9C8;
       text-decoration: none;
       font-family: 'Philosopher', serif;
       font-size: 1.15rem;
@@ -153,16 +153,16 @@
     }
 
     .flora-nav-link:hover {
-      color: #ffffff;
-      background-color: rgba(255, 255, 255, 0.08);
+      color: #F4E9DF;
+      background-color: rgba(244, 233, 223, 0.08);
       padding-left: 28px;
     }
 
     /* Active nav item matching Bliss dotted indicator */
     .flora-nav-link.active {
-      color: #ffffff;
-      background-color: rgba(0, 0, 0, 0.22);
-      outline: 1px dotted rgba(255, 255, 255, 0.85);
+      color: #F4E9DF;
+      background-color: rgba(62, 48, 38, 0.22);
+      outline: 1px dotted rgba(244, 233, 223, 0.85);
       outline-offset: -4px;
       font-weight: 700;
     }
@@ -179,9 +179,9 @@
 
     .flora-sidebar-footer {
       padding: 18px 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(244, 233, 223, 0.12);
       text-align: center;
-      background: rgba(0, 0, 0, 0.2);
+      background: rgba(62, 48, 38, 0.2);
     }
 
     .flora-return-btn {
@@ -193,20 +193,20 @@
       letter-spacing: 1.5px;
       text-transform: uppercase;
       font-weight: 600;
-      color: #ffffff;
+      color: #F4E9DF;
       text-decoration: none;
       padding: 8px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(244, 233, 223, 0.35);
       border-radius: 2px;
       transition: all 0.25s ease;
       width: 100%;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(244, 233, 223, 0.08);
     }
 
     .flora-return-btn:hover {
-      background: #ffffff;
+      background: #F4E9DF;
       color: var(--flora-brand);
-      border-color: #ffffff;
+      border-color: #F4E9DF;
     }
 
     /* =========================================================
@@ -220,12 +220,12 @@
       right: 0;
       height: 64px;
       background-color: var(--flora-brand);
-      color: #fff;
+      color: #F4E9DF;
       z-index: 1001;
       padding: 0 20px;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 15px rgba(62, 48, 38, 0.35);
     }
 
     .flora-mobile-brand {
@@ -233,14 +233,14 @@
       align-items: center;
       gap: 12px;
       text-decoration: none;
-      color: #fff;
+      color: #F4E9DF;
     }
 
     .flora-mobile-brand-emblem {
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background: #fff;
+      background: #F4E9DF;
       padding: 4px;
       display: flex;
       align-items: center;
@@ -263,7 +263,7 @@
     .flora-mobile-toggle {
       background: transparent;
       border: none;
-      color: #fff;
+      color: #F4E9DF;
       cursor: pointer;
       width: 40px;
       height: 40px;
@@ -278,7 +278,7 @@
       display: block;
       width: 24px;
       height: 2px;
-      background-color: #ffffff;
+      background-color: #F4E9DF;
       transition: all 0.3s ease;
     }
 
@@ -296,7 +296,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(62, 48, 38, 0.65);
       z-index: 999;
       backdrop-filter: blur(4px);
     }
@@ -308,7 +308,7 @@
       margin-left: var(--flora-sidebar-width);
       min-height: 100vh;
       width: calc(100% - var(--flora-sidebar-width));
-      background-color: #f7f9fc;
+      background-color: #EED9C8;
       position: relative;
     }
 
@@ -333,24 +333,24 @@
     .flora-hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(7, 31, 61, 0.6) 0%, rgba(11, 48, 96, 0.65) 100%);
+      background: linear-gradient(135deg, rgba(62, 48, 38, 0.6) 0%, rgba(62, 48, 38, 0.65) 100%);
       z-index: 1;
     }
 
     .flora-hero-card {
       position: relative;
       z-index: 2;
-      background: rgba(11, 48, 96, 0.72);
+      background: rgba(62, 48, 38, 0.72);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(244, 233, 223, 0.25);
       padding: 50px 60px;
       text-align: center;
       max-width: 720px;
       width: 90%;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 25px 60px rgba(62, 48, 38, 0.5);
       border-radius: 4px;
-      color: #ffffff;
+      color: #F4E9DF;
       animation: floraFadeScale 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
@@ -380,17 +380,17 @@
       font-weight: 700;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: #ffffff;
+      color: #F4E9DF;
       line-height: 1.15;
       margin-bottom: 12px;
-      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      text-shadow: 0 4px 15px rgba(62, 48, 38, 0.4);
     }
 
     .flora-hero-subtitle {
       font-size: 1.05rem;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.95);
+      color: rgba(244, 233, 223, 0.95);
       margin-bottom: 24px;
       font-weight: 500;
     }
@@ -406,9 +406,9 @@
     .flora-meta-badge {
       display: inline-block;
       padding: 6px 16px;
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff;
+      background: rgba(62, 48, 38, 0.4);
+      border: 1px solid rgba(244, 233, 223, 0.25);
+      color: #F4E9DF;
       font-size: 0.76rem;
       letter-spacing: 1.5px;
       text-transform: uppercase;
@@ -418,7 +418,7 @@
 
     .flora-meta-badge.highlight {
       background: var(--flora-gold);
-      color: #071f3d;
+      color: #3E3026;
       border-color: var(--flora-gold);
       font-weight: 700;
     }
@@ -427,7 +427,7 @@
        SECTION 2: ABOUT (#about)
        ========================================================= */
     .flora-about-section {
-      background-color: #ffffff;
+      background-color: #F4E9DF;
       padding: 100px 50px;
       position: relative;
     }
@@ -445,9 +445,9 @@
       position: relative;
       border-radius: 4px;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(7, 31, 61, 0.15);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      background: #f0f4fa;
+      box-shadow: 0 20px 50px rgba(177, 154, 140, 0.15);
+      border: 1px solid rgba(62, 48, 38, 0.08);
+      background: #EED9C8;
     }
 
     .flora-about-media img {
@@ -491,20 +491,20 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       font-weight: 600;
-      color: #555;
+      color: #3E3026;
       margin-bottom: 24px;
     }
 
     .flora-lead-text {
       font-size: 1.05rem;
-      color: #333;
+      color: #3E3026;
       line-height: 1.8;
       margin-bottom: 18px;
     }
 
     .flora-body-text {
       font-size: 0.95rem;
-      color: #666;
+      color: #624D3A;
       line-height: 1.75;
       margin-bottom: 28px;
     }
@@ -523,7 +523,7 @@
       align-items: center;
       gap: 10px;
       font-size: 0.92rem;
-      color: #333;
+      color: #3E3026;
       font-weight: 500;
     }
 
@@ -531,7 +531,7 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: rgba(11, 48, 96, 0.12);
+      background: rgba(177, 154, 140, 0.12);
       color: var(--flora-brand);
       display: flex;
       align-items: center;
@@ -545,12 +545,12 @@
        SECTION 3: FEATURES (#features)
        ========================================================= */
     .flora-features-section {
-      background: linear-gradient(180deg, rgba(7, 31, 61, 0.92) 0%, rgba(11, 48, 96, 0.94) 100%),
+      background: linear-gradient(180deg, rgba(62, 48, 38, 0.92) 0%, rgba(62, 48, 38, 0.94) 100%),
                   url('assets/hero-commercial-avenue.jpg');
       background-size: cover;
       background-position: center center;
       background-attachment: fixed;
-      color: #fff;
+      color: #F4E9DF;
       padding: 100px 50px;
       position: relative;
     }
@@ -574,7 +574,7 @@
       font-size: clamp(2rem, 3.2vw, 2.6rem);
       text-transform: uppercase;
       font-weight: 700;
-      color: #ffffff;
+      color: #F4E9DF;
       letter-spacing: 2px;
     }
 
@@ -585,13 +585,13 @@
     }
 
     .flora-feature-card {
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(244, 233, 223, 0.07);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(244, 233, 223, 0.18);
       border-radius: 4px;
       padding: 36px 32px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 15px 35px rgba(62, 48, 38, 0.3);
     }
 
     .flora-card-header-tag {
@@ -602,7 +602,7 @@
       letter-spacing: 1.5px;
       margin-bottom: 20px;
       padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom: 1px solid rgba(244, 233, 223, 0.15);
     }
 
     .flora-feature-list {
@@ -619,7 +619,7 @@
       padding-left: 24px;
       font-size: 0.94rem;
       line-height: 1.65;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(244, 233, 223, 0.9);
     }
 
     .flora-feature-list li::before {
@@ -635,12 +635,12 @@
        SECTION 4: FLOOR PLANS (#floor-plans)
        ========================================================= */
     .flora-plans-section {
-      background: linear-gradient(180deg, rgba(6, 24, 48, 0.93) 0%, rgba(10, 39, 78, 0.95) 100%),
+      background: linear-gradient(180deg, rgba(62, 48, 38, 0.93) 0%, rgba(62, 48, 38, 0.95) 100%),
                   url('assets/hero-avenue-flora.jpg');
       background-size: cover;
       background-position: center center;
       background-attachment: fixed;
-      color: #fff;
+      color: #F4E9DF;
       padding: 100px 50px;
       position: relative;
     }
@@ -665,13 +665,13 @@
       text-transform: uppercase;
       font-weight: 700;
       letter-spacing: 2px;
-      color: #ffffff;
+      color: #F4E9DF;
       margin-bottom: 10px;
     }
 
     .flora-plans-subtitle {
       font-size: 0.96rem;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(244, 233, 223, 0.8);
       max-width: 760px;
       margin: 0 auto;
     }
@@ -685,13 +685,13 @@
     }
 
     .flora-plan-glass-card {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(244, 233, 223, 0.12);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(244, 233, 223, 0.25);
       border-radius: 4px;
       padding: 24px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 16px 40px rgba(62, 48, 38, 0.35);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -702,13 +702,13 @@
 
     .flora-plan-glass-card:hover {
       transform: translateY(-8px);
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 25px 50px rgba(62, 48, 38, 0.5);
       border-color: var(--flora-gold);
     }
 
     .flora-plan-img-holder {
       width: 100%;
-      background: #ffffff;
+      background: #F4E9DF;
       border-radius: 2px;
       padding: 12px;
       overflow: hidden;
@@ -717,7 +717,7 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 20px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 12px rgba(62, 48, 38, 0.15);
     }
 
     .flora-plan-img-holder img {
@@ -738,13 +738,13 @@
       font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: #ffffff;
+      color: #F4E9DF;
       margin-bottom: 8px;
     }
 
     .flora-plan-card-specs {
       font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(244, 233, 223, 0.8);
       line-height: 1.5;
       margin-bottom: 14px;
     }
@@ -773,7 +773,7 @@
       justify-content: center;
       gap: 10px;
       background-color: var(--flora-brand);
-      color: #ffffff;
+      color: #F4E9DF;
       text-decoration: none;
       padding: 14px 34px;
       border-radius: 4px;
@@ -782,8 +782,8 @@
       font-weight: 600;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(244, 233, 223, 0.3);
+      box-shadow: 0 10px 25px rgba(62, 48, 38, 0.35);
       transition: all 0.3s ease;
       cursor: pointer;
     }
@@ -791,8 +791,8 @@
     .flora-download-btn:hover {
       background-color: var(--flora-brand-light);
       transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
-      border-color: #ffffff;
+      box-shadow: 0 14px 30px rgba(62, 48, 38, 0.5);
+      border-color: #F4E9DF;
     }
 
     .flora-download-btn svg {
@@ -805,8 +805,8 @@
        SECTION 5: CONTACT & LOCATION (#contact)
        ========================================================= */
     .flora-contact-section {
-      background: linear-gradient(135deg, #071933 0%, #0d284d 100%);
-      color: #ffffff;
+      background: linear-gradient(135deg, #3E3026 0%, #3E3026 100%);
+      color: #F4E9DF;
       padding: 100px 50px;
       position: relative;
     }
@@ -830,14 +830,14 @@
       font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: #ffffff;
+      color: #F4E9DF;
       margin-bottom: 12px;
     }
 
     .flora-contact-block {
       margin-bottom: 28px;
       font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(244, 233, 223, 0.88);
       line-height: 1.7;
     }
 
@@ -846,7 +846,7 @@
     }
 
     .flora-contact-link {
-      color: rgba(255, 255, 255, 0.95);
+      color: rgba(244, 233, 223, 0.95);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -861,7 +861,7 @@
     .flora-rera-badge {
       display: inline-block;
       padding: 8px 14px;
-      background: rgba(212, 155, 26, 0.15);
+      background: rgba(177, 154, 140, 0.15);
       border: 1px solid var(--flora-gold);
       color: var(--flora-gold);
       font-size: 0.82rem;
@@ -875,17 +875,17 @@
     .flora-map-col {
       border-radius: 4px;
       overflow: hidden;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: #0a1f3a;
+      box-shadow: 0 15px 35px rgba(62, 48, 38, 0.4);
+      border: 1px solid rgba(244, 233, 223, 0.15);
+      background: #3E3026;
       display: flex;
       flex-direction: column;
     }
 
     .flora-map-col-header {
       padding: 12px 16px;
-      background: rgba(255, 255, 255, 0.08);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(244, 233, 223, 0.08);
+      border-bottom: 1px solid rgba(244, 233, 223, 0.12);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -904,7 +904,7 @@
       position: relative;
       overflow: hidden;
       max-height: 200px;
-      background: #fff;
+      background: #F4E9DF;
     }
 
     .flora-map-thumb-wrap img {
@@ -923,8 +923,8 @@
       position: absolute;
       bottom: 8px;
       right: 8px;
-      background: rgba(11, 48, 96, 0.9);
-      color: #fff;
+      background: rgba(62, 48, 38, 0.9);
+      color: #F4E9DF;
       font-size: 0.72rem;
       padding: 4px 8px;
       border-radius: 2px;
@@ -941,13 +941,13 @@
 
     /* Column 3: Inquiry Form */
     .flora-form-col {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(244, 233, 223, 0.08);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(244, 233, 223, 0.18);
       border-radius: 4px;
       padding: 30px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 15px 35px rgba(62, 48, 38, 0.3);
     }
 
     .flora-form-col form {
@@ -959,26 +959,26 @@
     .flora-form-input,
     .flora-form-textarea {
       width: 100%;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(244, 233, 223, 0.12);
+      border: 1px solid rgba(244, 233, 223, 0.22);
       border-radius: 3px;
       padding: 12px 16px;
       font-family: inherit;
       font-size: 0.92rem;
-      color: #ffffff;
+      color: #F4E9DF;
       outline: none;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .flora-form-input::placeholder,
     .flora-form-textarea::placeholder {
-      color: rgba(255, 255, 255, 0.6);
+      color: rgba(244, 233, 223, 0.6);
     }
 
     .flora-form-input:focus,
     .flora-form-textarea:focus {
       border-color: var(--flora-gold);
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(244, 233, 223, 0.18);
     }
 
     .flora-form-textarea {
@@ -988,8 +988,8 @@
 
     .flora-form-submit-btn {
       background-color: var(--flora-brand);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #F4E9DF;
+      border: 1px solid rgba(244, 233, 223, 0.3);
       padding: 14px 20px;
       font-family: inherit;
       font-size: 0.95rem;
@@ -999,12 +999,12 @@
       border-radius: 3px;
       cursor: pointer;
       transition: all 0.25s ease;
-      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 6px 15px rgba(62, 48, 38, 0.3);
     }
 
     .flora-form-submit-btn:hover {
       background-color: var(--flora-brand-light);
-      border-color: #ffffff;
+      border-color: #F4E9DF;
     }
 
     .flora-form-feedback {
@@ -1017,7 +1017,7 @@
     }
     .flora-form-feedback.success {
       display: block;
-      background: rgba(46, 125, 50, 0.3);
+      background: rgba(177, 154, 140, 0.3);
       border: 1px solid #4caf50;
       color: #a5d6a7;
     }
@@ -1031,16 +1031,16 @@
       bottom: 24px;
       width: 44px;
       height: 44px;
-      background: #071f3d;
+      background: #3E3026;
       color: var(--flora-gold);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(244, 233, 223, 0.2);
       border-radius: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
       z-index: 998;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 20px rgba(62, 48, 38, 0.45);
       opacity: 0;
       visibility: hidden;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1053,7 +1053,7 @@
 
     .flora-back-to-top:hover {
       background: var(--flora-brand);
-      color: #ffffff;
+      color: #F4E9DF;
       transform: translateY(-4px);
     }
 
@@ -1070,7 +1070,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.92);
+      background: rgba(62, 48, 38, 0.92);
       z-index: 2000;
       backdrop-filter: blur(8px);
       align-items: center;
@@ -1087,14 +1087,14 @@
 
     .flora-modal-content {
       position: relative;
-      background: #fff;
+      background: #F4E9DF;
       border-radius: 4px;
       max-width: 95vw;
       max-height: 90vh;
       overflow: auto;
       padding: 24px;
       text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 25px 60px rgba(62, 48, 38, 0.7);
     }
 
     .flora-modal-img {
@@ -1118,14 +1118,14 @@
       position: absolute;
       top: 14px;
       right: 18px;
-      background: rgba(0, 0, 0, 0.1);
+      background: rgba(62, 48, 38, 0.1);
       border: none;
       font-size: 1.8rem;
       line-height: 1;
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      color: #333;
+      color: #3E3026;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1135,7 +1135,7 @@
 
     .flora-modal-close:hover {
       background: var(--flora-brand);
-      color: #fff;
+      color: #F4E9DF;
     }
 
     /* =========================================================

@@ -23,15 +23,15 @@
   <!-- Digital Brochure Presentation Styles for The Avenue Urbania -->
   <style>
     :root {
-      --urbania-brand: #0f1c30;
-      --urbania-brand-dark: #0a1220;
-      --urbania-brand-light: #162a47;
-      --urbania-cyan: #00a3e0;
-      --urbania-cyan-light: #38bdf8;
-      --urbania-cyan-dark: #0284c7;
-      --urbania-silver: #f1f5f9;
-      --urbania-sand: #f8fafc;
-      --urbania-border: rgba(0, 163, 224, 0.22);
+      --urbania-brand: #3E3026;
+      --urbania-brand-dark: #3E3026;
+      --urbania-brand-light: #3E3026;
+      --urbania-cyan: #BE8F5E;
+      --urbania-cyan-light: #BE8F5E;
+      --urbania-cyan-dark: #8B6947;
+      --urbania-silver: #EED9C8;
+      --urbania-sand: #F4E9DF;
+      --urbania-border: rgba(177, 154, 140, 0.22);
       --urbania-sidebar-width: 215px;
     }
 
@@ -48,7 +48,7 @@
     body.urbania-digital-brochure-page {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--urbania-brand-dark);
-      color: #333;
+      color: #3E3026;
       overflow-x: hidden;
       line-height: 1.6;
     }
@@ -63,11 +63,11 @@
       bottom: 0;
       width: var(--urbania-sidebar-width);
       background-color: var(--urbania-brand);
-      color: #fff;
+      color: #F4E9DF;
       z-index: 1000;
       display: flex;
       flex-direction: column;
-      box-shadow: 4px 0 25px rgba(0, 0, 0, 0.6);
+      box-shadow: 4px 0 25px rgba(62, 48, 38, 0.6);
       border-right: 1px solid var(--urbania-border);
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -75,7 +75,7 @@
     .urbania-sidebar-brand {
       padding: 26px 16px 20px 16px;
       text-align: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(244, 233, 223, 0.1);
     }
 
     .urbania-emblem-wrap {
@@ -83,12 +83,12 @@
       height: 104px;
       margin: 0 auto 12px auto;
       border-radius: 50%;
-      background: radial-gradient(circle, #ffffff 80%, #e2e8f0 100%);
+      background: radial-gradient(circle, #F4E9DF 80%, #EED9C8 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(0, 163, 224, 0.55);
+      box-shadow: 0 8px 24px rgba(62, 48, 38, 0.5), 0 0 0 3px rgba(62, 48, 38, 0.55);
       position: relative;
     }
 
@@ -97,7 +97,7 @@
       position: absolute;
       inset: -5px;
       border-radius: 50%;
-      border: 1px dashed rgba(0, 163, 224, 0.65);
+      border: 1px dashed rgba(62, 48, 38, 0.65);
       pointer-events: none;
     }
 
@@ -105,7 +105,7 @@
       width: 100%;
       height: auto;
       object-fit: contain;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+      filter: drop-shadow(0 2px 4px rgba(62, 48, 38, 0.15));
     }
 
     .urbania-brand-title {
@@ -113,7 +113,7 @@
       font-size: 1.05rem;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: #ffffff;
+      color: #F4E9DF;
       margin-bottom: 4px;
       display: block;
       font-weight: 700;
@@ -147,7 +147,7 @@
       display: flex;
       align-items: center;
       padding: 11px 20px;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(244, 233, 223, 0.82);
       text-decoration: none;
       font-size: 0.78rem;
       font-weight: 500;
@@ -159,14 +159,14 @@
     }
 
     .urbania-nav-link:hover {
-      background-color: rgba(0, 163, 224, 0.12);
-      color: #ffffff;
+      background-color: rgba(177, 154, 140, 0.12);
+      color: #F4E9DF;
       padding-left: 24px;
     }
 
     .urbania-nav-link.active {
-      background-color: rgba(0, 163, 224, 0.22);
-      color: #ffffff;
+      background-color: rgba(177, 154, 140, 0.22);
+      color: #F4E9DF;
       border-left-color: var(--urbania-cyan);
       font-weight: 700;
     }
@@ -181,8 +181,8 @@
 
     .urbania-sidebar-footer {
       padding: 18px 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      background-color: rgba(10, 18, 32, 0.7);
+      border-top: 1px solid rgba(244, 233, 223, 0.1);
+      background-color: rgba(62, 48, 38, 0.7);
     }
 
     .urbania-return-btn {
@@ -196,9 +196,9 @@
       font-weight: 600;
       letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: #ffffff;
+      color: #F4E9DF;
       background-color: transparent;
-      border: 1px solid rgba(0, 163, 224, 0.4);
+      border: 1px solid rgba(62, 48, 38, 0.4);
       border-radius: 4px;
       text-decoration: none;
       transition: all 0.25s ease;
@@ -223,7 +223,7 @@
       padding: 0 16px;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      box-shadow: 0 4px 15px rgba(62, 48, 38, 0.4);
       border-bottom: 1px solid var(--urbania-border);
     }
 
@@ -237,13 +237,13 @@
     .urbania-mobile-logo img {
       height: 38px;
       width: auto;
-      background: #fff;
+      background: #F4E9DF;
       padding: 4px 8px;
       border-radius: 4px;
     }
 
     .urbania-mobile-logo-text {
-      color: #fff;
+      color: #F4E9DF;
       font-family: 'Cinzel', serif;
       font-size: 0.95rem;
       letter-spacing: 1px;
@@ -267,7 +267,7 @@
       display: block;
       width: 24px;
       height: 2px;
-      background-color: #ffffff;
+      background-color: #F4E9DF;
       transition: all 0.3s ease;
     }
 
@@ -275,7 +275,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background-color: rgba(0, 0, 0, 0.7);
+      background-color: rgba(62, 48, 38, 0.7);
       backdrop-filter: blur(3px);
       z-index: 999;
     }
@@ -284,7 +284,7 @@
     .urbania-content-wrapper {
       margin-left: var(--urbania-sidebar-width);
       position: relative;
-      background-color: #ffffff;
+      background-color: #F4E9DF;
       min-height: 100vh;
       overflow: hidden;
     }
@@ -295,8 +295,8 @@
     .urbania-hero-section {
       min-height: 100vh;
       position: relative;
-      background: #0a1220;
-      color: #ffffff;
+      background: #3E3026;
+      color: #F4E9DF;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -324,9 +324,9 @@
       inset: 0;
       background: linear-gradient(
         135deg,
-        rgba(10, 18, 32, 0.95) 0%,
-        rgba(15, 28, 48, 0.78) 45%,
-        rgba(10, 18, 32, 0.92) 100%
+        rgba(62, 48, 38, 0.95) 0%,
+        rgba(62, 48, 38, 0.78) 45%,
+        rgba(62, 48, 38, 0.92) 100%
       );
     }
 
@@ -363,9 +363,9 @@
       font-weight: 700;
       letter-spacing: 2px;
       line-height: 1.15;
-      color: #ffffff;
+      color: #F4E9DF;
       margin-bottom: 16px;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      text-shadow: 0 4px 20px rgba(62, 48, 38, 0.6);
     }
 
     .urbania-hero-tagline {
@@ -380,7 +380,7 @@
     .urbania-hero-desc {
       font-size: 1.05rem;
       line-height: 1.8;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(244, 233, 223, 0.88);
       max-width: 780px;
       margin-bottom: 36px;
       font-weight: 300;
@@ -398,13 +398,13 @@
       align-items: center;
       gap: 8px;
       padding: 8px 18px;
-      background: rgba(0, 163, 224, 0.15);
+      background: rgba(177, 154, 140, 0.15);
       border: 1px solid var(--urbania-border);
       border-radius: 50px;
       font-size: 0.82rem;
       font-weight: 600;
       letter-spacing: 1px;
-      color: #ffffff;
+      color: #F4E9DF;
       backdrop-filter: blur(4px);
     }
 
@@ -432,25 +432,25 @@
 
     .urbania-cta-primary {
       background-color: var(--urbania-cyan);
-      color: #ffffff;
-      box-shadow: 0 4px 18px rgba(0, 163, 224, 0.4);
+      color: #F4E9DF;
+      box-shadow: 0 4px 18px rgba(62, 48, 38, 0.4);
     }
 
     .urbania-cta-primary:hover {
       background-color: var(--urbania-cyan-dark);
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 163, 224, 0.55);
+      box-shadow: 0 8px 24px rgba(62, 48, 38, 0.55);
     }
 
     .urbania-cta-secondary {
       background-color: transparent;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #F4E9DF;
+      border: 1px solid rgba(244, 233, 223, 0.35);
     }
 
     .urbania-cta-secondary:hover {
-      background-color: rgba(255, 255, 255, 0.1);
-      border-color: #ffffff;
+      background-color: rgba(244, 233, 223, 0.1);
+      border-color: #F4E9DF;
       transform: translateY(-2px);
     }
 
@@ -460,7 +460,7 @@
       gap: 20px;
       position: relative;
       z-index: 2;
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      border-top: 1px solid rgba(244, 233, 223, 0.15);
       padding-top: 32px;
       margin-top: 40px;
     }
@@ -482,7 +482,7 @@
       font-size: 0.72rem;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.75);
+      color: rgba(244, 233, 223, 0.75);
     }
 
     /* Common Section Styles */
@@ -507,7 +507,7 @@
 
     .urbania-subheading {
       font-size: 1.05rem;
-      color: #64748b;
+      color: #624D3A;
       line-height: 1.8;
       font-weight: 400;
     }
@@ -530,7 +530,7 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
-      color: #475569;
+      color: #3E3026;
       font-size: 0.98rem;
       line-height: 1.85;
     }
@@ -543,7 +543,7 @@
     .urbania-about-quote-box {
       border-left: 3px solid var(--urbania-cyan);
       padding: 16px 20px;
-      background: rgba(0, 163, 224, 0.08);
+      background: rgba(177, 154, 140, 0.08);
       border-radius: 0 6px 6px 0;
       font-family: 'Cinzel', serif;
       font-size: 1.1rem;
@@ -555,8 +555,8 @@
       position: relative;
       border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 20px 40px rgba(15, 28, 48, 0.16);
-      border: 1px solid rgba(0, 163, 224, 0.3);
+      box-shadow: 0 20px 40px rgba(177, 154, 140, 0.16);
+      border: 1px solid rgba(177, 154, 140, 0.3);
     }
 
     .urbania-about-media-card img {
@@ -577,8 +577,8 @@
       left: 0;
       right: 0;
       padding: 20px;
-      background: linear-gradient(to top, rgba(10, 18, 32, 0.92) 0%, rgba(10, 18, 32, 0) 100%);
-      color: #ffffff;
+      background: linear-gradient(to top, rgba(62, 48, 38, 0.92) 0%, rgba(177, 154, 140, 0) 100%);
+      color: #F4E9DF;
     }
 
     .urbania-media-caption h4 {
@@ -590,7 +590,7 @@
 
     .urbania-media-caption p {
       font-size: 0.8rem;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(244, 233, 223, 0.8);
     }
 
     /* 4 TIERS OF LIFESTYLE GRID */
@@ -611,12 +611,12 @@
     }
 
     .urbania-tier-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
+      background: #F4E9DF;
+      border: 1px solid #EED9C8;
       border-radius: 8px;
       padding: 28px 24px;
       transition: all 0.3s ease;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 4px 15px rgba(62, 48, 38, 0.04);
       display: flex;
       flex-direction: column;
       position: relative;
@@ -637,7 +637,7 @@
 
     .urbania-tier-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 14px 30px rgba(15, 28, 48, 0.12);
+      box-shadow: 0 14px 30px rgba(177, 154, 140, 0.12);
       border-color: var(--urbania-cyan);
     }
 
@@ -669,7 +669,7 @@
       flex-direction: column;
       gap: 8px;
       font-size: 0.85rem;
-      color: #64748b;
+      color: #624D3A;
       line-height: 1.6;
     }
 
@@ -691,7 +691,7 @@
        ========================================================= */
     .urbania-amenities-section {
       background: var(--urbania-brand-dark);
-      color: #ffffff;
+      color: #F4E9DF;
       padding: 100px 60px;
       position: relative;
     }
@@ -701,11 +701,11 @@
     }
 
     .urbania-amenities-section .urbania-title {
-      color: #ffffff;
+      color: #F4E9DF;
     }
 
     .urbania-amenities-section .urbania-subheading {
-      color: rgba(255, 255, 255, 0.75);
+      color: rgba(244, 233, 223, 0.75);
     }
 
     /* Amenities Visual Showcase Grid */
@@ -720,7 +720,7 @@
       position: relative;
       border-radius: 8px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(244, 233, 223, 0.1);
       height: 290px;
       cursor: pointer;
     }
@@ -739,7 +739,7 @@
     .urbania-gallery-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(10, 18, 32, 0.95) 0%, rgba(10, 18, 32, 0.2) 60%, transparent 100%);
+      background: linear-gradient(to top, rgba(62, 48, 38, 0.95) 0%, rgba(177, 154, 140, 0.2) 60%, transparent 100%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -750,7 +750,7 @@
     .urbania-gallery-title {
       font-family: 'Cinzel', serif;
       font-size: 1.2rem;
-      color: #ffffff;
+      color: #F4E9DF;
       margin-bottom: 4px;
       font-weight: 700;
     }
@@ -764,7 +764,7 @@
 
     /* Highlights Banner */
     .urbania-highlight-banner {
-      background: linear-gradient(135deg, rgba(15, 28, 48, 0.9) 0%, rgba(10, 18, 32, 0.95) 100%);
+      background: linear-gradient(135deg, rgba(62, 48, 38, 0.9) 0%, rgba(62, 48, 38, 0.95) 100%);
       border: 1px solid var(--urbania-border);
       border-radius: 8px;
       padding: 40px;
@@ -778,13 +778,13 @@
     .urbania-hb-left h3 {
       font-family: 'Cinzel', serif;
       font-size: 1.6rem;
-      color: #ffffff;
+      color: #F4E9DF;
       margin-bottom: 12px;
     }
 
     .urbania-hb-left p {
       font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(244, 233, 223, 0.82);
       line-height: 1.75;
     }
 
@@ -795,8 +795,8 @@
     }
 
     .urbania-hb-pill {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(244, 233, 223, 0.05);
+      border: 1px solid rgba(244, 233, 223, 0.1);
       padding: 16px;
       border-radius: 6px;
       text-align: center;
@@ -814,14 +814,14 @@
       font-size: 0.72rem;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.7);
+      color: rgba(244, 233, 223, 0.7);
     }
 
     /* =========================================================
        SECTION 4: FLOOR PLANS (#floor-plans)
        ========================================================= */
     .urbania-plans-section {
-      background-color: #ffffff;
+      background-color: #F4E9DF;
     }
 
     .urbania-plan-tabs {
@@ -834,7 +834,7 @@
     .urbania-tab-btn {
       padding: 10px 20px;
       background: var(--urbania-sand);
-      border: 1px solid #e2e8f0;
+      border: 1px solid #EED9C8;
       border-radius: 4px;
       font-size: 0.78rem;
       font-weight: 600;
@@ -851,7 +851,7 @@
 
     .urbania-tab-btn.active {
       background: var(--urbania-brand);
-      color: #ffffff;
+      color: #F4E9DF;
       border-color: var(--urbania-brand);
     }
 
@@ -863,10 +863,10 @@
 
     .urbania-plan-card {
       background: var(--urbania-sand);
-      border: 1px solid #e2e8f0;
+      border: 1px solid #EED9C8;
       border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 4px 18px rgba(62, 48, 38, 0.04);
       transition: all 0.3s ease;
       display: flex;
       flex-direction: column;
@@ -874,13 +874,13 @@
 
     .urbania-plan-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 30px rgba(15, 28, 48, 0.1);
+      box-shadow: 0 12px 30px rgba(177, 154, 140, 0.1);
       border-color: var(--urbania-cyan);
     }
 
     .urbania-plan-img-wrap {
       height: 320px;
-      background: #f1f5f9;
+      background: #EED9C8;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -918,7 +918,7 @@
 
     .urbania-plan-desc {
       font-size: 0.88rem;
-      color: #64748b;
+      color: #624D3A;
       line-height: 1.65;
     }
 
@@ -926,10 +926,10 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      background: #ffffff;
+      background: #F4E9DF;
       padding: 12px;
       border-radius: 4px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #EED9C8;
       margin-top: 8px;
     }
 
@@ -942,7 +942,7 @@
       font-size: 0.65rem;
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: #94a3b8;
+      color: #B19A8C;
     }
 
     .urbania-spec-v {
@@ -963,7 +963,7 @@
       gap: 6px;
       padding: 8px 16px;
       background: var(--urbania-brand);
-      color: #ffffff;
+      color: #F4E9DF;
       border-radius: 4px;
       font-size: 0.74rem;
       font-weight: 600;
@@ -976,7 +976,7 @@
 
     .urbania-enlarge-btn:hover {
       background: var(--urbania-cyan);
-      color: #ffffff;
+      color: #F4E9DF;
     }
 
     /* =========================================================
@@ -993,17 +993,17 @@
     }
 
     .urbania-spec-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
+      background: #F4E9DF;
+      border: 1px solid #EED9C8;
       border-radius: 8px;
       padding: 24px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 4px 15px rgba(62, 48, 38, 0.03);
       transition: all 0.3s ease;
     }
 
     .urbania-spec-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 10px 24px rgba(15, 28, 48, 0.08);
+      box-shadow: 0 10px 24px rgba(177, 154, 140, 0.08);
       border-color: var(--urbania-cyan);
     }
 
@@ -1029,7 +1029,7 @@
     .urbania-spec-list {
       list-style: none;
       font-size: 0.88rem;
-      color: #64748b;
+      color: #624D3A;
       line-height: 1.7;
       display: flex;
       flex-direction: column;
@@ -1040,7 +1040,7 @@
        SECTION 6: LOCATION & CONNECTIVITY (#location)
        ========================================================= */
     .urbania-location-section {
-      background-color: #ffffff;
+      background-color: #F4E9DF;
     }
 
     .urbania-location-grid {
@@ -1059,7 +1059,7 @@
 
     .urbania-loc-item {
       background: var(--urbania-sand);
-      border: 1px solid #e2e8f0;
+      border: 1px solid #EED9C8;
       padding: 20px;
       border-radius: 6px;
     }
@@ -1073,17 +1073,17 @@
 
     .urbania-loc-item p {
       font-size: 0.84rem;
-      color: #64748b;
+      color: #624D3A;
       line-height: 1.6;
     }
 
     .urbania-location-card {
       background: var(--urbania-brand);
-      color: #ffffff;
+      color: #F4E9DF;
       border-radius: 8px;
       padding: 40px;
       border: 1px solid var(--urbania-border);
-      box-shadow: 0 16px 36px rgba(15, 28, 48, 0.2);
+      box-shadow: 0 16px 36px rgba(177, 154, 140, 0.2);
     }
 
     .urbania-location-card h3 {
@@ -1095,23 +1095,23 @@
 
     .urbania-location-card p {
       font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(244, 233, 223, 0.85);
       line-height: 1.75;
       margin-bottom: 24px;
     }
 
     .urbania-address-box {
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      border-top: 1px solid rgba(244, 233, 223, 0.15);
       padding-top: 20px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       font-size: 0.86rem;
-      color: rgba(255, 255, 255, 0.75);
+      color: rgba(244, 233, 223, 0.75);
     }
 
     .urbania-address-box strong {
-      color: #ffffff;
+      color: #F4E9DF;
     }
 
     /* =========================================================
@@ -1119,7 +1119,7 @@
        ========================================================= */
     .urbania-contact-section {
       background: linear-gradient(135deg, var(--urbania-brand-dark) 0%, var(--urbania-brand) 100%);
-      color: #ffffff;
+      color: #F4E9DF;
       padding: 100px 60px;
     }
 
@@ -1128,7 +1128,7 @@
     }
 
     .urbania-contact-section .urbania-title {
-      color: #ffffff;
+      color: #F4E9DF;
     }
 
     .urbania-contact-grid {
@@ -1145,7 +1145,7 @@
     }
 
     .urbania-rera-box {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(244, 233, 223, 0.04);
       border: 1px solid var(--urbania-border);
       border-radius: 8px;
       padding: 24px;
@@ -1164,14 +1164,14 @@
     .urbania-rera-num {
       font-family: 'Cinzel', serif;
       font-size: 1.35rem;
-      color: #ffffff;
+      color: #F4E9DF;
       font-weight: 700;
       letter-spacing: 1px;
     }
 
     .urbania-rera-site {
       font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.7);
+      color: rgba(244, 233, 223, 0.7);
       margin-top: 4px;
     }
 
@@ -1180,7 +1180,7 @@
       flex-direction: column;
       gap: 12px;
       font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(244, 233, 223, 0.85);
       line-height: 1.7;
     }
 
@@ -1189,7 +1189,7 @@
     }
 
     .urbania-download-box {
-      background: linear-gradient(135deg, rgba(15, 28, 48, 0.85) 0%, rgba(10, 18, 32, 0.95) 100%);
+      background: linear-gradient(135deg, rgba(62, 48, 38, 0.85) 0%, rgba(62, 48, 38, 0.95) 100%);
       border: 1px solid var(--urbania-cyan);
       border-radius: 8px;
       padding: 36px;
@@ -1197,13 +1197,13 @@
       flex-direction: column;
       justify-content: center;
       text-align: center;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.5);
+      box-shadow: 0 16px 36px rgba(62, 48, 38, 0.5);
     }
 
     .urbania-download-icon {
       width: 72px;
       height: 72px;
-      background: rgba(0, 163, 224, 0.15);
+      background: rgba(177, 154, 140, 0.15);
       border: 1px solid var(--urbania-cyan);
       border-radius: 50%;
       margin: 0 auto 20px auto;
@@ -1216,14 +1216,14 @@
     .urbania-download-title {
       font-family: 'Cinzel', serif;
       font-size: 1.55rem;
-      color: #ffffff;
+      color: #F4E9DF;
       margin-bottom: 12px;
       font-weight: 700;
     }
 
     .urbania-download-desc {
       font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(244, 233, 223, 0.78);
       margin-bottom: 28px;
       line-height: 1.7;
     }
@@ -1235,28 +1235,28 @@
       gap: 12px;
       padding: 16px 32px;
       background: var(--urbania-cyan);
-      color: #ffffff;
+      color: #F4E9DF;
       border-radius: 4px;
       text-decoration: none;
       font-size: 0.86rem;
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
-      box-shadow: 0 6px 20px rgba(0, 163, 224, 0.4);
+      box-shadow: 0 6px 20px rgba(62, 48, 38, 0.4);
       transition: all 0.3s ease;
     }
 
     .urbania-download-btn-main:hover {
       background: var(--urbania-cyan-light);
       transform: translateY(-3px);
-      box-shadow: 0 10px 26px rgba(0, 163, 224, 0.55);
+      box-shadow: 0 10px 26px rgba(62, 48, 38, 0.55);
     }
 
     /* Modal */
     .urbania-modal {
       position: fixed;
       inset: 0;
-      background: rgba(10, 18, 32, 0.95);
+      background: rgba(62, 48, 38, 0.95);
       backdrop-filter: blur(8px);
       z-index: 2000;
       display: none;
@@ -1280,18 +1280,18 @@
       max-width: 1200px;
       max-height: 90vh;
       width: 100%;
-      background: #ffffff;
+      background: #F4E9DF;
       border-radius: 8px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 25px 60px rgba(62, 48, 38, 0.7);
     }
 
     .urbania-modal-header {
       padding: 18px 24px;
       background: var(--urbania-brand);
-      color: #ffffff;
+      color: #F4E9DF;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1308,7 +1308,7 @@
     .urbania-modal-close {
       background: transparent;
       border: none;
-      color: #ffffff;
+      color: #F4E9DF;
       font-size: 1.8rem;
       cursor: pointer;
       line-height: 1;
@@ -1328,7 +1328,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #f8fafc;
+      background: #F4E9DF;
       flex: 1;
     }
 
@@ -1341,8 +1341,8 @@
 
     .urbania-modal-footer {
       padding: 14px 24px;
-      background: #ffffff;
-      border-top: 1px solid #e2e8f0;
+      background: #F4E9DF;
+      border-top: 1px solid #EED9C8;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1350,7 +1350,7 @@
 
     .urbania-modal-footer span {
       font-size: 0.82rem;
-      color: #64748b;
+      color: #624D3A;
     }
 
     .urbania-modal-download-btn {
@@ -1359,7 +1359,7 @@
       gap: 6px;
       padding: 8px 16px;
       background: var(--urbania-brand);
-      color: #ffffff;
+      color: #F4E9DF;
       border-radius: 4px;
       text-decoration: none;
       font-size: 0.76rem;
@@ -1371,7 +1371,7 @@
 
     .urbania-modal-download-btn:hover {
       background: var(--urbania-cyan);
-      color: #ffffff;
+      color: #F4E9DF;
     }
 
     .urbania-back-to-top {
@@ -1381,12 +1381,12 @@
       width: 44px;
       height: 44px;
       background: var(--urbania-cyan);
-      color: #ffffff;
+      color: #F4E9DF;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      box-shadow: 0 6px 18px rgba(62, 48, 38, 0.3);
       cursor: pointer;
       opacity: 0;
       visibility: hidden;

@@ -908,9 +908,39 @@ function createAppServer(options = {}) {
 
 if (require.main === module) {
   const { server, env } = createAppServer();
-  const port = parseInt(env.PORT || '3000', 10) || 3000;
-  server.listen(port, () => {
-    console.log(`The Avenue server running at http://localhost:${port}`);
+  const host = (env.HOST || '127.0.0.1').trim();
+  const hasExplicitPort = Boolean((env.PORT || '').trim());
+  const requestedPort = parseInt(env.PORT || '3000', 10) || 3000;
+  const fallbackPorts = [4000, 5000, 8080, 0];
+  let fallbackIndex = 0;
+
+  server.on('error', (err) => {
+    if ((err.code === 'EACCES' || err.code === 'EADDRINUSE') && !hasExplicitPort && fallbackIndex < fallbackPorts.length) {
+      const nextPort = fallbackPorts[fallbackIndex++];
+      console.warn(
+        `Port ${requestedPort} unavailable on ${host} (${err.code}). ` +
+        `Windows may reserve ranges like 2924-3023; trying port ${nextPort || 'auto'}...`
+      );
+      server.listen(nextPort, host);
+      return;
+    }
+
+    if (err.code === 'EACCES') {
+      console.error(
+        `Cannot bind ${host}:${err.port || requestedPort} (${err.code}). ` +
+        `Check Windows excluded ports with "netsh interface ipv4 show excludedportrange protocol=tcp" ` +
+        `or set PORT=4000 (or 5000) in .env.`
+      );
+    } else {
+      console.error('Failed to start server:', err);
+    }
+    process.exit(1);
+  });
+
+  server.listen(requestedPort, host, () => {
+    const addr = server.address();
+    const activePort = addr && typeof addr === 'object' ? addr.port : requestedPort;
+    console.log(`The Avenue server running at http://${host}:${activePort}`);
   });
 }
 

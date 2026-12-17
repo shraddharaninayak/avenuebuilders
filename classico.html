@@ -23,14 +23,14 @@
   <!-- Digital Brochure Presentation Styles for The Avenue Classico -->
   <style>
     :root {
-      --classico-brand: #1c1815;
-      --classico-brand-dark: #0f0d0b;
-      --classico-brand-light: #2c2520;
-      --classico-gold: #cda45e;
-      --classico-gold-light: #dfb76c;
-      --classico-gold-dark: #a88139;
-      --classico-sand: #fdfbf7;
-      --classico-border: rgba(205, 164, 94, 0.22);
+      --classico-brand: #3E3026;
+      --classico-brand-dark: #3E3026;
+      --classico-brand-light: #3E3026;
+      --classico-gold: #BE8F5E;
+      --classico-gold-light: #BE8F5E;
+      --classico-gold-dark: #8B6947;
+      --classico-sand: #F4E9DF;
+      --classico-border: rgba(190, 143, 94, 0.22);
       --classico-sidebar-width: 215px;
     }
 
@@ -47,7 +47,7 @@
     body.classico-digital-brochure-page {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--classico-brand-dark);
-      color: #333;
+      color: #3E3026;
       overflow-x: hidden;
       line-height: 1.6;
     }
@@ -62,11 +62,11 @@
       bottom: 0;
       width: var(--classico-sidebar-width);
       background-color: var(--classico-brand);
-      color: #fff;
+      color: #F4E9DF;
       z-index: 1000;
       display: flex;
       flex-direction: column;
-      box-shadow: 4px 0 25px rgba(0, 0, 0, 0.55);
+      box-shadow: 4px 0 25px rgba(62, 48, 38, 0.55);
       border-right: 1px solid var(--classico-border);
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -74,7 +74,7 @@
     .classico-sidebar-brand {
       padding: 28px 16px 20px 16px;
       text-align: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(244, 233, 223, 0.1);
     }
 
     .classico-emblem-wrap {
@@ -82,12 +82,12 @@
       height: 100px;
       margin: 0 auto 12px auto;
       border-radius: 50%;
-      background: radial-gradient(circle, #ffffff 78%, #f8f6f0 100%);
+      background: radial-gradient(circle, #F4E9DF 78%, #EED9C8 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 12px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(205, 164, 94, 0.55);
+      box-shadow: 0 8px 22px rgba(62, 48, 38, 0.45), 0 0 0 3px rgba(190, 143, 94, 0.55);
       position: relative;
     }
 
@@ -96,7 +96,7 @@
       position: absolute;
       inset: -5px;
       border-radius: 50%;
-      border: 1px dashed rgba(205, 164, 94, 0.6);
+      border: 1px dashed rgba(190, 143, 94, 0.6);
       pointer-events: none;
     }
 
@@ -104,7 +104,7 @@
       width: 100%;
       height: auto;
       object-fit: contain;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+      filter: drop-shadow(0 2px 4px rgba(62, 48, 38, 0.15));
     }
 
     .classico-brand-title {
@@ -112,7 +112,7 @@
       font-size: 1.05rem;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: #ffffff;
+      color: #F4E9DF;
       margin-bottom: 4px;
       display: block;
       font-weight: 700;
@@ -146,7 +146,7 @@
       display: flex;
       align-items: center;
       padding: 11px 20px;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(244, 233, 223, 0.82);
       text-decoration: none;
       font-size: 0.78rem;
       font-weight: 500;
@@ -158,14 +158,14 @@
     }
 
     .classico-nav-link:hover {
-      background-color: rgba(205, 164, 94, 0.1);
-      color: #ffffff;
+      background-color: rgba(190, 143, 94, 0.1);
+      color: #F4E9DF;
       padding-left: 24px;
     }
 
     .classico-nav-link.active {
-      background-color: rgba(205, 164, 94, 0.18);
-      color: #ffffff;
+      background-color: rgba(190, 143, 94, 0.18);
+      color: #F4E9DF;
       border-left-color: var(--classico-gold);
       font-weight: 700;
     }
@@ -180,8 +180,8 @@
 
     .classico-sidebar-footer {
       padding: 18px 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      background-color: rgba(15, 13, 11, 0.65);
+      border-top: 1px solid rgba(244, 233, 223, 0.1);
+      background-color: rgba(62, 48, 38, 0.65);
     }
 
     .classico-return-btn {
@@ -195,9 +195,9 @@
       font-weight: 600;
       letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: #ffffff;
+      color: #F4E9DF;
       background-color: transparent;
-      border: 1px solid rgba(205, 164, 94, 0.4);
+      border: 1px solid rgba(190, 143, 94, 0.4);
       border-radius: 4px;
       text-decoration: none;
       transition: all 0.25s ease;
@@ -222,7 +222,7 @@
       padding: 0 16px;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      box-shadow: 0 4px 15px rgba(62, 48, 38, 0.4);
       border-bottom: 1px solid var(--classico-border);
     }
 
@@ -236,13 +236,13 @@
     .classico-mobile-logo img {
       height: 38px;
       width: auto;
-      background: #fff;
+      background: #F4E9DF;
       padding: 4px 8px;
       border-radius: 4px;
     }
 
     .classico-mobile-logo-text {
-      color: #fff;
+      color: #F4E9DF;
       font-family: 'Cinzel', serif;
       font-size: 0.95rem;
       letter-spacing: 1px;
@@ -284,7 +284,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.7);
+      background: rgba(62, 48, 38, 0.7);
       backdrop-filter: blur(4px);
       z-index: 999;
     }
@@ -293,7 +293,7 @@
     .classico-content-wrapper {
       margin-left: var(--classico-sidebar-width);
       min-height: 100vh;
-      background-color: #ffffff;
+      background-color: #F4E9DF;
       position: relative;
     }
 
@@ -304,7 +304,7 @@
       min-height: 100vh;
       position: relative;
       background-color: var(--classico-brand-dark);
-      color: #ffffff;
+      color: #F4E9DF;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -331,7 +331,7 @@
     .classico-hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(15, 13, 11, 0.94) 0%, rgba(28, 24, 21, 0.88) 50%, rgba(15, 13, 11, 0.96) 100%);
+      background: linear-gradient(135deg, rgba(62, 48, 38, 0.94) 0%, rgba(62, 48, 38, 0.88) 50%, rgba(62, 48, 38, 0.96) 100%);
     }
 
     .classico-hero-content {
@@ -347,7 +347,7 @@
       align-items: center;
       gap: 10px;
       padding: 6px 18px;
-      background: rgba(205, 164, 94, 0.16);
+      background: rgba(190, 143, 94, 0.16);
       border: 1px solid var(--classico-gold);
       border-radius: 50px;
       color: var(--classico-gold-light);
@@ -363,7 +363,7 @@
       font-size: clamp(2.4rem, 4.4vw, 4.2rem);
       line-height: 1.15;
       font-weight: 700;
-      color: #ffffff;
+      color: #F4E9DF;
       margin-bottom: 14px;
       letter-spacing: 1px;
     }
@@ -380,7 +380,7 @@
     .classico-hero-lead {
       font-size: clamp(1rem, 1.3vw, 1.2rem);
       line-height: 1.75;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(244, 233, 223, 0.9);
       max-width: 820px;
       margin-bottom: 32px;
       font-weight: 300;
@@ -394,8 +394,8 @@
     }
 
     .classico-cat-pill {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(205, 164, 94, 0.35);
+      background: rgba(244, 233, 223, 0.08);
+      border: 1px solid rgba(190, 143, 94, 0.35);
       backdrop-filter: blur(6px);
       padding: 8px 16px;
       border-radius: 4px;
@@ -403,7 +403,7 @@
       letter-spacing: 1.5px;
       text-transform: uppercase;
       font-weight: 600;
-      color: #ffffff;
+      color: #F4E9DF;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -440,7 +440,7 @@
       background: var(--classico-gold);
       color: var(--classico-brand-dark);
       border: 1px solid var(--classico-gold);
-      box-shadow: 0 4px 18px rgba(205, 164, 94, 0.35);
+      box-shadow: 0 4px 18px rgba(190, 143, 94, 0.35);
     }
 
     .classico-cta-primary:hover {
@@ -451,13 +451,13 @@
 
     .classico-cta-outline {
       background: transparent;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #F4E9DF;
+      border: 1px solid rgba(244, 233, 223, 0.4);
     }
 
     .classico-cta-outline:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: #ffffff;
+      background: rgba(244, 233, 223, 0.1);
+      border-color: #F4E9DF;
       transform: translateY(-2px);
     }
 
@@ -466,11 +466,11 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 18px;
       padding-top: 32px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px solid rgba(244, 233, 223, 0.14);
     }
 
     .classico-stat-card {
-      background: rgba(15, 13, 11, 0.65);
+      background: rgba(62, 48, 38, 0.65);
       border: 1px solid var(--classico-border);
       padding: 16px 20px;
       border-radius: 6px;
@@ -489,7 +489,7 @@
       font-size: 0.74rem;
       letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.75);
+      color: rgba(244, 233, 223, 0.75);
     }
 
     /* =========================================================
@@ -541,19 +541,19 @@
     .classico-about-text p {
       font-size: 1.05rem;
       line-height: 1.85;
-      color: #475569;
+      color: #3E3026;
       margin-bottom: 20px;
     }
 
     .classico-about-highlight-box {
-      background: #fdfbf7;
+      background: #F4E9DF;
       border-left: 4px solid var(--classico-gold);
       padding: 22px 26px;
       border-radius: 0 8px 8px 0;
       margin: 26px 0;
-      border-top: 1px solid rgba(205, 164, 94, 0.15);
-      border-bottom: 1px solid rgba(205, 164, 94, 0.15);
-      border-right: 1px solid rgba(205, 164, 94, 0.15);
+      border-top: 1px solid rgba(190, 143, 94, 0.15);
+      border-bottom: 1px solid rgba(190, 143, 94, 0.15);
+      border-right: 1px solid rgba(190, 143, 94, 0.15);
     }
 
     .classico-about-highlight-box p {
@@ -567,9 +567,9 @@
       position: relative;
       border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 16px 36px rgba(15, 13, 11, 0.22);
+      box-shadow: 0 16px 36px rgba(62, 48, 38, 0.22);
       border: 1px solid var(--classico-border);
-      background: #fff;
+      background: #F4E9DF;
       cursor: pointer;
     }
 
@@ -588,8 +588,8 @@
       position: absolute;
       bottom: 16px;
       right: 16px;
-      background: rgba(15, 13, 11, 0.88);
-      color: #fff;
+      background: rgba(62, 48, 38, 0.88);
+      color: #F4E9DF;
       padding: 6px 14px;
       border-radius: 4px;
       font-size: 0.74rem;
@@ -609,18 +609,18 @@
     }
 
     .classico-pillar-card {
-      background: #ffffff;
-      border: 1px solid rgba(205, 164, 94, 0.25);
+      background: #F4E9DF;
+      border: 1px solid rgba(190, 143, 94, 0.25);
       border-radius: 8px;
       padding: 32px 26px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 4px 18px rgba(62, 48, 38, 0.04);
       transition: all 0.3s ease;
       position: relative;
     }
 
     .classico-pillar-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 14px 30px rgba(15, 13, 11, 0.12);
+      box-shadow: 0 14px 30px rgba(62, 48, 38, 0.12);
       border-color: var(--classico-gold);
     }
 
@@ -640,7 +640,7 @@
 
     .classico-pillar-desc {
       font-size: 0.92rem;
-      color: #64748b;
+      color: #624D3A;
       line-height: 1.7;
     }
 
@@ -649,7 +649,7 @@
        ========================================================= */
     .classico-smart-section {
       background: var(--classico-brand-dark);
-      color: #ffffff;
+      color: #F4E9DF;
       padding: 100px 60px;
       position: relative;
     }
@@ -659,7 +659,7 @@
     }
 
     .classico-smart-section .classico-title {
-      color: #ffffff;
+      color: #F4E9DF;
     }
 
     .classico-amenities-gallery {
@@ -670,7 +670,7 @@
     }
 
     .classico-amenity-card {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(244, 233, 223, 0.04);
       border: 1px solid var(--classico-border);
       border-radius: 8px;
       padding: 24px;
@@ -678,7 +678,7 @@
     }
 
     .classico-amenity-card:hover {
-      background: rgba(205, 164, 94, 0.08);
+      background: rgba(190, 143, 94, 0.08);
       border-color: var(--classico-gold);
       transform: translateY(-4px);
     }
@@ -698,7 +698,7 @@
 
     .classico-amenity-desc {
       font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(244, 233, 223, 0.78);
       line-height: 1.6;
     }
 
@@ -736,8 +736,8 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: linear-gradient(transparent, rgba(15, 13, 11, 0.88));
-      color: #fff;
+      background: linear-gradient(transparent, rgba(62, 48, 38, 0.88));
+      color: #F4E9DF;
       padding: 20px 14px 10px 14px;
       font-size: 0.78rem;
       font-weight: 600;
@@ -750,7 +750,7 @@
        ========================================================= */
     .classico-plans-section {
       padding: 100px 60px;
-      background: #fdfbf7;
+      background: #F4E9DF;
     }
 
     .classico-plans-grid {
@@ -761,11 +761,11 @@
     }
 
     .classico-plan-card {
-      background: #ffffff;
+      background: #F4E9DF;
       border: 1px solid var(--classico-border);
       border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 10px 30px rgba(62, 48, 38, 0.06);
       transition: all 0.35s ease;
       display: flex;
       flex-direction: column;
@@ -774,7 +774,7 @@
 
     .classico-plan-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(15, 13, 11, 0.16);
+      box-shadow: 0 20px 40px rgba(62, 48, 38, 0.16);
       border-color: var(--classico-gold);
     }
 
@@ -803,13 +803,13 @@
     .classico-plan-zoom-hint {
       position: absolute;
       inset: 0;
-      background: rgba(15, 13, 11, 0.45);
+      background: rgba(62, 48, 38, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
       opacity: 0;
       transition: opacity 0.3s ease;
-      color: #fff;
+      color: #F4E9DF;
       font-size: 0.8rem;
       letter-spacing: 1.5px;
       text-transform: uppercase;
@@ -826,7 +826,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      border-top: 1px solid #eee8df;
+      border-top: 1px solid #EED9C8;
     }
 
     .classico-plan-tag {
@@ -848,7 +848,7 @@
 
     .classico-plan-desc {
       font-size: 0.9rem;
-      color: #64748b;
+      color: #624D3A;
       line-height: 1.65;
       margin-bottom: 20px;
       flex: 1;
@@ -861,7 +861,7 @@
       gap: 8px;
       padding: 10px 18px;
       background: var(--classico-brand);
-      color: #ffffff;
+      color: #F4E9DF;
       border: none;
       border-radius: 4px;
       font-size: 0.76rem;
@@ -881,7 +881,7 @@
        ========================================================= */
     .classico-specs-section {
       padding: 100px 60px;
-      background: #ffffff;
+      background: #F4E9DF;
     }
 
     .classico-specs-grid {
@@ -892,7 +892,7 @@
     }
 
     .classico-spec-item {
-      background: #fdfbf7;
+      background: #F4E9DF;
       border: 1px solid var(--classico-border);
       border-radius: 8px;
       padding: 24px 22px;
@@ -916,7 +916,7 @@
 
     .classico-spec-v {
       font-size: 0.88rem;
-      color: #475569;
+      color: #3E3026;
       line-height: 1.6;
     }
 
@@ -925,7 +925,7 @@
        ========================================================= */
     .classico-location-section {
       padding: 100px 60px;
-      background: #fdfbf7;
+      background: #F4E9DF;
     }
 
     .classico-location-grid {
@@ -939,8 +939,8 @@
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--classico-border);
-      box-shadow: 0 12px 32px rgba(15, 13, 11, 0.12);
-      background: #fff;
+      box-shadow: 0 12px 32px rgba(62, 48, 38, 0.12);
+      background: #F4E9DF;
       cursor: pointer;
     }
 
@@ -968,12 +968,12 @@
       gap: 14px;
       align-items: flex-start;
       padding: 14px 18px;
-      background: #ffffff;
+      background: #F4E9DF;
       border-radius: 6px;
       border-left: 3px solid var(--classico-gold);
-      border-top: 1px solid #f1ece4;
-      border-right: 1px solid #f1ece4;
-      border-bottom: 1px solid #f1ece4;
+      border-top: 1px solid #EED9C8;
+      border-right: 1px solid #EED9C8;
+      border-bottom: 1px solid #EED9C8;
     }
 
     .classico-loc-item-title {
@@ -986,7 +986,7 @@
 
     .classico-loc-item-desc {
       font-size: 0.85rem;
-      color: #64748b;
+      color: #624D3A;
     }
 
     /* =========================================================
@@ -995,7 +995,7 @@
     .classico-contact-section {
       padding: 100px 60px;
       background: var(--classico-brand-dark);
-      color: #ffffff;
+      color: #F4E9DF;
       position: relative;
     }
 
@@ -1004,7 +1004,7 @@
     }
 
     .classico-contact-section .classico-title {
-      color: #ffffff;
+      color: #F4E9DF;
     }
 
     .classico-contact-grid {
@@ -1015,7 +1015,7 @@
     }
 
     .classico-jv-box {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(244, 233, 223, 0.05);
       border: 1px solid var(--classico-border);
       border-radius: 8px;
       padding: 36px;
@@ -1024,7 +1024,7 @@
     .classico-jv-title {
       font-family: 'Cinzel', serif;
       font-size: 1.45rem;
-      color: #ffffff;
+      color: #F4E9DF;
       margin-bottom: 24px;
       font-weight: 700;
     }
@@ -1035,14 +1035,14 @@
       gap: 16px;
       margin-bottom: 30px;
       padding-bottom: 26px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(244, 233, 223, 0.1);
     }
 
     .classico-consultant-col {
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(244, 233, 223, 0.03);
       padding: 16px;
       border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(244, 233, 223, 0.06);
       text-align: center;
     }
 
@@ -1058,7 +1058,7 @@
       font-family: 'Cinzel', serif;
       font-size: 0.95rem;
       font-weight: 700;
-      color: #ffffff;
+      color: #F4E9DF;
     }
 
     .classico-office-details {
@@ -1066,7 +1066,7 @@
       flex-direction: column;
       gap: 12px;
       font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(244, 233, 223, 0.85);
       line-height: 1.7;
     }
 
@@ -1075,7 +1075,7 @@
     }
 
     .classico-download-box {
-      background: linear-gradient(135deg, rgba(28, 24, 21, 0.85) 0%, rgba(15, 13, 11, 0.95) 100%);
+      background: linear-gradient(135deg, rgba(62, 48, 38, 0.85) 0%, rgba(62, 48, 38, 0.95) 100%);
       border: 1px solid var(--classico-gold);
       border-radius: 8px;
       padding: 36px;
@@ -1083,13 +1083,13 @@
       flex-direction: column;
       justify-content: center;
       text-align: center;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.5);
+      box-shadow: 0 16px 36px rgba(62, 48, 38, 0.5);
     }
 
     .classico-download-icon {
       width: 72px;
       height: 72px;
-      background: rgba(205, 164, 94, 0.15);
+      background: rgba(190, 143, 94, 0.15);
       border: 1px solid var(--classico-gold);
       border-radius: 50%;
       margin: 0 auto 20px auto;
@@ -1102,14 +1102,14 @@
     .classico-download-title {
       font-family: 'Cinzel', serif;
       font-size: 1.55rem;
-      color: #ffffff;
+      color: #F4E9DF;
       margin-bottom: 12px;
       font-weight: 700;
     }
 
     .classico-download-desc {
       font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(244, 233, 223, 0.78);
       margin-bottom: 28px;
       line-height: 1.7;
     }
@@ -1128,21 +1128,21 @@
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
-      box-shadow: 0 6px 20px rgba(205, 164, 94, 0.4);
+      box-shadow: 0 6px 20px rgba(190, 143, 94, 0.4);
       transition: all 0.3s ease;
     }
 
     .classico-download-btn-main:hover {
       background: var(--classico-gold-light);
       transform: translateY(-3px);
-      box-shadow: 0 10px 26px rgba(205, 164, 94, 0.55);
+      box-shadow: 0 10px 26px rgba(190, 143, 94, 0.55);
     }
 
     /* Modal */
     .classico-modal {
       position: fixed;
       inset: 0;
-      background: rgba(15, 13, 11, 0.95);
+      background: rgba(62, 48, 38, 0.95);
       backdrop-filter: blur(8px);
       z-index: 2000;
       display: none;
@@ -1166,18 +1166,18 @@
       max-width: 1200px;
       max-height: 90vh;
       width: 100%;
-      background: #ffffff;
+      background: #F4E9DF;
       border-radius: 8px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 25px 60px rgba(62, 48, 38, 0.7);
     }
 
     .classico-modal-header {
       padding: 18px 24px;
       background: var(--classico-brand);
-      color: #ffffff;
+      color: #F4E9DF;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1194,7 +1194,7 @@
     .classico-modal-close {
       background: transparent;
       border: none;
-      color: #ffffff;
+      color: #F4E9DF;
       font-size: 1.8rem;
       cursor: pointer;
       line-height: 1;
@@ -1214,7 +1214,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #fdfbf7;
+      background: #F4E9DF;
       flex: 1;
     }
 
@@ -1227,8 +1227,8 @@
 
     .classico-modal-footer {
       padding: 14px 24px;
-      background: #ffffff;
-      border-top: 1px solid #eee8df;
+      background: #F4E9DF;
+      border-top: 1px solid #EED9C8;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1236,7 +1236,7 @@
 
     .classico-modal-footer span {
       font-size: 0.82rem;
-      color: #64748b;
+      color: #624D3A;
     }
 
     .classico-modal-download-btn {
@@ -1245,7 +1245,7 @@
       gap: 6px;
       padding: 8px 16px;
       background: var(--classico-brand);
-      color: #ffffff;
+      color: #F4E9DF;
       border-radius: 4px;
       text-decoration: none;
       font-size: 0.76rem;
@@ -1272,7 +1272,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      box-shadow: 0 6px 18px rgba(62, 48, 38, 0.3);
       cursor: pointer;
       opacity: 0;
       visibility: hidden;
