@@ -29,7 +29,11 @@ module.exports = async (req, res) => {
     const interestedProject = String(body.interestedProject || '').trim();
     const propertyType = String(body.propertyType || '').trim();
     const message = String(body.message || '').trim().slice(0, 1500);
-    const source = body.source === 'navbar-modal' ? 'navbar-modal' : 'homepage';
+    const source = body.source === 'navbar-modal'
+      ? 'navbar-modal'
+      : body.source === 'chatbot'
+        ? 'chatbot'
+        : 'homepage';
     const verificationToken = String(body.verificationToken || '').trim();
 
     if (fullName.length < 2 || fullName.length > 120) {

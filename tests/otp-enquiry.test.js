@@ -330,6 +330,178 @@ async function runTests() {
       try { fs.rmSync(tmpDb, { force: true }); } catch {}
     }
 
+    // 14. Verify Avenue AI Assistant Backend (/api/chat & api/chat.js)
+    const aiRequests = [];
+    const aiUpstreamStub = http.createServer(async (req, res) => {
+      const chunks = [];
+      for await (const c of req) chunks.push(c);
+      const parsed = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
+      aiRequests.push({
+        headers: req.headers,
+        body: parsed
+      });
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({
+        candidates: [{
+          content: {
+            parts: [{
+              text: JSON.stringify({
+                reply: 'The Avenue Urbania offers 3 & 4 BHK Sky Residences at Parijat Nagar, Nashik with infinity pool amenities and Four Tiers of Living.',
+                suggestedProject: 'The Avenue Urbania (3 & 4 BHK)',
+                showEnquireCta: true,
+                links: ['urbania.html', 'projects.html#ongoing'],
+                followUps: ['What are its MahaRERA details?']
+              })
+            }]
+          }
+        }]
+      }));
+    });
+    await new Promise((r) => aiUpstreamStub.listen(0, '127.0.0.1', r));
+    const aiStubUrl = `http://127.0.0.1:${aiUpstreamStub.address().port}/generateContent`;
+
+    const aiApp = createAppServer({
+      dbPath: ':memory:',
+      env: {
+        GEMINI_API_KEY: 'test_secret_gemini_key_never_leaked',
+        AI_PROVIDER: 'gemini',
+        AI_API_URL: aiStubUrl
+      }
+    });
+    await new Promise((r) => aiApp.server.listen(0, '127.0.0.1', r));
+    const aiBaseUrl = `http://127.0.0.1:${aiApp.server.address().port}`;
+
+    try {
+      // Unconfigured server returns 503 cleanly
+      const unconfiguredRes = await fetch(`${baseUrl}/api/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: 'Hello' })
+      });
+      assert.equal(unconfiguredRes.status, 503);
+
+      // Empty message rejected with 400
+      const emptyChatRes = await fetch(`${aiBaseUrl}/api/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: '   ' })
+      });
+      assert.equal(emptyChatRes.status, 400);
+
+      // Valid multi-turn AI chat passes system prompt, history & returns structured reply
+      const chatRes = await fetch(`${aiBaseUrl}/api/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: 'Looking for 3 BHK flats in Parijat Nagar',
+          history: [
+            { role: 'assistant', content: 'Welcome to The Avenue!' },
+            { role: 'user', content: 'Hi there' }
+          ]
+        })
+      });
+      assert.equal(chatRes.status, 200);
+      const chatData = await chatRes.json();
+      assert.equal(chatData.ok, true);
+      assert.match(chatData.reply, /Urbania/i);
+      assert.equal(chatData.suggestedProject, 'The Avenue Urbania (3 & 4 BHK)');
+      assert.equal(chatData.showEnquireCta, true);
+      assert.equal(chatData.links.length, 2);
+      assert.equal(aiRequests.length, 1);
+      assert.equal(aiRequests[0].headers['x-goog-api-key'], 'test_secret_gemini_key_never_leaked');
+      assert.ok(aiRequests[0].body.system_instruction.parts[0].text.includes('P51600053718'));
+      assert.equal(aiRequests[0].body.contents.length, 3);
+
+      // Frontend chatbot script must never contain any API key
+      const fsSync = require('node:fs');
+      const pathSync = require('node:path');
+      const chatbotFront = fsSync.readFileSync(pathSync.join(__dirname, '..', 'chatbot.js'), 'utf8');
+      assert.ok(!chatbotFront.includes('GEMINI_API_KEY') && !chatbotFront.includes('OPENAI_API_KEY'));
+
+      // Rate limit enforcement after 20 chat requests in 10 minutes
+      let saw429 = false;
+      for (let i = 0; i < 22; i++) {
+        const rr = await fetch(`${aiBaseUrl}/api/chat`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: `Rate check ${i}` })
+        });
+        if (rr.status === 429) {
+          saw429 = true;
+          break;
+        }
+      }
+      assert.equal(saw429, true, 'Chat rate limit must enforce 429 on excessive bursts');
+
+      // Vercel serverless api/chat.js smoke test
+      process.env.GEMINI_API_KEY = 'test_secret_gemini_key_never_leaked';
+      process.env.AI_PROVIDER = 'gemini';
+      process.env.AI_API_URL = aiStubUrl;
+      const vChatServer = http.createServer(async (req, res) => require('../api/chat')(req, res));
+      await new Promise((r) => vChatServer.listen(0, '127.0.0.1', r));
+      try {
+        const vcRes = await fetch(`http://127.0.0.1:${vChatServer.address().port}/api/chat`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: 'Tell me about Urbania' })
+        });
+        assert.equal(vcRes.status, 200);
+        const vcData = await vcRes.json();
+        assert.equal(vcData.ok, true);
+      } finally {
+        await new Promise((r) => vChatServer.close(r));
+      }
+    } finally {
+      await new Promise((r) => aiApp.server.close(r));
+      await new Promise((r) => aiUpstreamStub.close(r));
+    }
+
+    // 14. Chatbot source OTP-verified enquiry persistence in SQLite
+    const chatOtpSendRes = await fetch(`${baseUrl}/api/otp/send`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mobile: '9822222222' })
+    });
+    assert.equal(chatOtpSendRes.status, 200);
+    const chatOtpSendData = await chatOtpSendRes.json();
+    const chatSmsEntry = dispatchedSms[dispatchedSms.length - 1];
+    assert.equal(chatSmsEntry.mobile, '919822222222');
+
+    const chatOtpVerifyRes = await fetch(`${baseUrl}/api/otp/verify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        sessionId: chatOtpSendData.sessionId,
+        mobile: '9822222222',
+        otp: chatSmsEntry.otp
+      })
+    });
+    assert.equal(chatOtpVerifyRes.status, 200);
+    const chatOtpVerifyData = await chatOtpVerifyRes.json();
+
+    const chatEnqRes = await fetch(`${baseUrl}/api/enquiries`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fullName: 'Ananya Deshmukh',
+        mobile: '9822222222',
+        email: 'ananya@example.com',
+        interestedProject: 'The Avenue Urbania (3 & 4 BHK)',
+        propertyType: 'Residential',
+        message: 'Chatbot property enquiry: 3 BHK',
+        source: 'chatbot',
+        sessionId: chatOtpSendData.sessionId,
+        verificationToken: chatOtpVerifyData.verificationToken
+      })
+    });
+    assert.equal(chatEnqRes.status, 201);
+    const chatEnqData = await chatEnqRes.json();
+    assert.equal(chatEnqData.ok, true);
+    const chatEnqRow = db.prepare('SELECT source, full_name FROM enquiries WHERE reference_id = ?').get(chatEnqData.referenceId);
+    assert.ok(chatEnqRow);
+    assert.equal(chatEnqRow.source, 'chatbot');
+    assert.equal(chatEnqRow.full_name, 'Ananya Deshmukh');
+
     console.log('ALL_OTP_AND_ENQUIRY_TESTS_PASSED');
   } finally {
     await new Promise((resolve) => server.close(resolve));

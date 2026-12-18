@@ -32,7 +32,7 @@ const ROOT_HTML_FILES = [
   'viraj.html'
 ];
 
-const ROOT_STATIC_FILES = ['styles.css', 'script.js'];
+const ROOT_STATIC_FILES = ['styles.css', 'script.js', 'chatbot.js'];
 
 function copyRecursive(src, dest) {
   if (!fs.existsSync(src)) return 0;

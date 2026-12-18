@@ -1708,6 +1708,17 @@ function initEnquirySystem() {
   }
 
   // 1. Mount Homepage Enquiry Form if present
+  const prefillEnquiryFields = (mountEl, projectValue) => {
+    if (!mountEl || !projectValue) return;
+    const sel = mountEl.querySelector('select[name="interestedProject"]');
+    if (sel && Array.from(sel.options).some((o) => o.value === projectValue)) {
+      sel.value = projectValue;
+    }
+    const isCommercial = /flora|commercial|viraj/i.test(projectValue);
+    const radio = mountEl.querySelector(`input[type="radio"][value="${isCommercial ? 'Commercial' : 'Residential'}"]`);
+    if (radio) radio.checked = true;
+  };
+
   const homeMount = document.getElementById('homeEnquiryMount');
   if (homeMount) {
     mountEnquiryForm(homeMount, 'homepage');
@@ -1744,7 +1755,7 @@ function initEnquirySystem() {
   const modalCloseBtn = modalBackdrop.querySelector('.ave-modal-close');
   let lastTriggerEl = null;
 
-  const openModal = (triggerEl) => {
+  const openModal = (triggerEl, preselectedProject) => {
     lastTriggerEl = triggerEl || document.activeElement;
     // Close mobile slide drawer if open
     const slideMenu = document.getElementById('headerMenuSlide');
@@ -1756,6 +1767,10 @@ function initEnquirySystem() {
       slideMenu.setAttribute('aria-hidden', 'true');
     }
 
+    if (preselectedProject) {
+      prefillEnquiryFields(modalMount, preselectedProject);
+    }
+
     modalBackdrop.classList.add('is-open');
     modalBackdrop.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -1763,6 +1778,22 @@ function initEnquirySystem() {
     const firstInput = modalBackdrop.querySelector('input[name="fullName"]');
     if (firstInput) setTimeout(() => firstInput.focus(), 60);
   };
+
+  window.openAvenueEnquiryModal = (preselectedProject = '') => {
+    openModal(document.activeElement, preselectedProject);
+  };
+
+  // Handle cross-page redirects from brochures or chat assistant (?enquire=1&project=...)
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const paramProject = params.get('project') || '';
+    if (paramProject && homeMount) {
+      prefillEnquiryFields(homeMount, paramProject);
+    }
+    if (params.get('enquire') === 'modal') {
+      setTimeout(() => openModal(null, paramProject), 150);
+    }
+  } catch {}
 
   const closeModal = () => {
     if (!modalBackdrop.classList.contains('is-open')) return;

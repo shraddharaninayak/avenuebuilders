@@ -11,6 +11,11 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { URL } = require('node:url');
 const { DatabaseSync } = require('node:sqlite');
+const {
+  sanitizeHistory,
+  getAiProviderConfig,
+  generateAvenueChatReply
+} = require('./lib/avenue-ai');
 
 const ROOT_DIR = __dirname;
 
@@ -298,6 +303,23 @@ function createAppServer(options = {}) {
     return data;
   }
 
+  function checkAndRecordChatRateLimit(ipAddress, now) {
+    const windowMs = 10 * 60 * 1000;
+    const windowStart = now - windowMs;
+    const key = `chat:${ipAddress}`;
+    const rows = db
+      .prepare('SELECT requested_at FROM otp_rate_limits WHERE limit_key = ? AND requested_at >= ? ORDER BY requested_at ASC')
+      .all(key, windowStart);
+
+    if (rows.length >= 20) {
+      const retryAfterSeconds = Math.max(1, Math.ceil((rows[0].requested_at + windowMs - now) / 1000));
+      return { allowed: false, retryAfterSeconds };
+    }
+
+    db.prepare('INSERT INTO otp_rate_limits (limit_key, requested_at) VALUES (?, ?)').run(key, now);
+    return { allowed: true, retryAfterSeconds: 0 };
+  }
+
   function checkAndRecordRateLimit(normalizedMobile, ipAddress, now) {
     const oneHourAgo = now - 60 * 60 * 1000;
     db.prepare('DELETE FROM otp_rate_limits WHERE requested_at < ?').run(oneHourAgo);
@@ -429,7 +451,42 @@ function createAppServer(options = {}) {
           ok: true,
           provider: 'MSG91',
           smsConfigured: isMsg91Configured(),
+          aiConfigured: Boolean(getAiProviderConfig(env)),
           adminConfigured: Boolean((env.ADMIN_PASSWORD || '').trim() && !env.ADMIN_PASSWORD.includes('replace_with'))
+        });
+      }
+
+      // 1b. Avenue AI Assistant Chat Endpoint (Secure server-side AI proxy with rate limiting)
+      if (pathname === '/api/chat' && method === 'POST') {
+        const ip = getClientIp(req);
+        const now = Date.now();
+        const chatRate = checkAndRecordChatRateLimit(ip, now);
+        if (!chatRate.allowed) {
+          return sendJson(res, 429, {
+            ok: false,
+            error: `Too many chat requests. Please wait ${chatRate.retryAfterSeconds}s and try again.`,
+            retryAfterSeconds: chatRate.retryAfterSeconds
+          }, { 'Retry-After': String(chatRate.retryAfterSeconds) });
+        }
+
+        const body = await readJsonBody(req, 32 * 1024);
+        const message = String(body.message || '').trim();
+        if (!message || message.length > 800) {
+          return sendJson(res, 400, {
+            ok: false,
+            error: 'Please enter a message between 1 and 800 characters.'
+          });
+        }
+
+        const history = sanitizeHistory(body.history);
+        const aiResult = await generateAvenueChatReply({ message, history, env });
+        return sendJson(res, 200, {
+          ok: true,
+          reply: aiResult.reply,
+          suggestedProject: aiResult.suggestedProject,
+          showEnquireCta: aiResult.showEnquireCta,
+          links: aiResult.links,
+          followUps: aiResult.followUps
         });
       }
 
@@ -624,7 +681,11 @@ function createAppServer(options = {}) {
         const interestedProject = String(body.interestedProject || '').trim();
         const propertyType = String(body.propertyType || '').trim();
         const message = String(body.message || '').trim().slice(0, 1500);
-        const source = body.source === 'navbar-modal' ? 'navbar-modal' : 'homepage';
+        const source = body.source === 'navbar-modal'
+          ? 'navbar-modal'
+          : body.source === 'chatbot'
+            ? 'chatbot'
+            : 'homepage';
         const sessionId = String(body.sessionId || '').trim();
         const verificationToken = String(body.verificationToken || '').trim();
 
@@ -893,7 +954,11 @@ function createAppServer(options = {}) {
     } catch (err) {
       const code = err.statusCode || 500;
       if (code >= 500) console.error('Server error:', err);
-      return sendJson(res, code, { ok: false, error: err.message || 'Internal server error.' });
+      return sendJson(res, code, {
+        ok: false,
+        code: err.code || undefined,
+        error: err.message || 'Internal server error.'
+      });
     }
   });
 
